@@ -12,7 +12,7 @@ export function LegalBody({ content, intro }: { content: PageContent; intro?: Re
   const strings = uiStringsFor("en");
   const t = strings as unknown as Record<string, string>;
   return (
-    <article id="main" className="wrap legal">
+    <main id="main" className="wrap legal">
       <header className="page-head">
         <h1>{content.h1}</h1>
         <p className="lede">{content.description}</p>
@@ -43,7 +43,7 @@ export function LegalBody({ content, intro }: { content: PageContent; intro?: Re
       </div>
       <p className="legal-updated small"><time dateTime={RATE_CHECKED_AT}>{t.legalUpdated.replace("{date}", RATE_CHECKED_AT)}</time></p>
       <p className="legal-foot"><Link href="/">{content.ctas?.[0]?.label ?? "Back to the calculator"}</Link></p>
-    </article>
+    </main>
   );
 }
 

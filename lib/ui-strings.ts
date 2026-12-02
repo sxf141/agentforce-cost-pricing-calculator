@@ -23,6 +23,7 @@ export type UiStrings = {
   unitCost: string;
   checked: string;
   creditsLine: string;
+  creditsLineNoBuffer: string;
   downloadCsv: string;
   copied: string;
   asmListPrices: string;
@@ -152,7 +153,8 @@ export function uiStringsFor(language: SiteLocale | string): UiStrings {
     cheapestAria: "Cheapest at this volume",
     unitCost: "Unit cost",
     checked: "Checked {date}",
-    creditsLine: "{base} credits for the usage{, } plus {buffer} buffer credits, minus {included} included, leaves {billable} billable.",
+    creditsLine: "{base} credits for the usage, plus {buffer} buffer credits, minus {included} included, leaves {billable} billable.",
+    creditsLineNoBuffer: "{base} credits for the usage, minus {included} included, leaves {billable} billable.",
     downloadCsv: "Download CSV",
     copied: "Copied",
     asmListPrices: "Every price is Salesforce's published list price on the date shown, not a quote. Where any source disagrees with Salesforce's pricing page, that page is right.",
@@ -166,7 +168,7 @@ export function uiStringsFor(language: SiteLocale | string): UiStrings {
     faqTitle: "Questions",
     tableChecked: "Checked {date}.",
     sourceLink: "Salesforce pricing page",
-    liveSummary: "{mode} is cheapest: {monthly} a month.",
+    liveSummary: "{cheapest} is cheapest: {monthly} a month.",
     liveInvalid: "Some figures are out of date: fix the marked field.",
     liveReady: "Estimate ready.",
 
@@ -208,7 +210,7 @@ export function uiStringsFor(language: SiteLocale | string): UiStrings {
     includedApplied: "less included credits",
     discountSaved: "discount saved",
     arithmetic: "How it is worked out",
-    cheaperAt: "Cheaper at this volume",
+    cheaperAt: "Cheaper at this volume: {mode}",
     recommend: "Recommended model",
     premise: "Works if",
     mode: "Pricing model",

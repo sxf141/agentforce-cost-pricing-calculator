@@ -11,7 +11,7 @@ import ModeFigure from "./ModeFigure";
 import UnitTable from "./UnitTable";
 import {
   CURRENCIES, DEFAULTS, EXCLUDED_ITEMS, OFFICIAL_EXAMPLES as OFFICIAL_EXAMPLES_DEF, INCLUDED_CREDIT_PACKS, MODES, RATE_CHECKED_AT,
-  actionsTable, estimate, fmtInt, money, parseField, summaryLines, toCsv,
+  actionsTable, estimate, fmtInt, money, moneyShown, parseField, summaryLines, toCsv,
   type CurrencyCode, type ToolInput,
 } from "../../lib/agentforce-cost";
 
@@ -92,6 +92,13 @@ export default function HomePage({ content, config }: { content: PageContent; co
   const table = useMemo(() => actionsTable(input), [input]);
   const label = (id: string) => MODES.find((m) => m.id === id)?.label ?? id;
 
+  // The CSV is a real blob URL, rebuilt when the estimate changes (T6).
+  const csvUrl = useMemo(
+    () => URL.createObjectURL(new Blob([toCsv(est, input)], { type: "text/csv;charset=utf-8" })),
+    [est, input],
+  );
+  useEffect(() => () => { URL.revokeObjectURL(csvUrl); }, [csvUrl]);
+
   // The 300 ms count-up (I4): each figure rolls from the value it had to the new one.
   useEffect(() => {
     if (first.current) { first.current = false; return; }
@@ -147,7 +154,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
     if (first.current) return;
     const msg = invalid.length || !rateValid
       ? S(t, "liveInvalid")
-      : S(t, "liveSummary", { cheapest: label(est.cheapest ?? "flex"), monthly: money(est.modes.find((m) => m.id === est.cheapest)?.monthly ?? 0, currency), currency });
+      : S(t, "liveSummary", { cheapest: label(est.cheapest ?? "flex"), monthly: moneyShown(est.modes.find((m) => m.id === est.cheapest)?.monthly ?? 0, currency), currency });
     if (msg !== said.current) { said.current = msg; announce(msg); }
   }, [est, invalid.length, rateValid]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -196,7 +203,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
           <p className="lede">{content.description}</p>
         </div>
         <div className="wrap">
-          <div className="tool" id="agentforce-cost-estimator" data-tool-id="agentforce-cost-estimator" data-state={stale ? "invalid" : "answered"}>
+          <div className="tool" id="agentforce-cost-estimator" data-tool-id="agentforce-cost-estimator" data-capability="agentforce-cost-estimator" data-operation="calculate" data-state={stale ? "invalid" : "answered"}>
             <form className="tool-form" onSubmit={(e) => e.preventDefault()} aria-label={S(t, "toolLabel")}>
               <div className="fields-main">
                 <Field id="conversations-per-month" k="conversations" hint={S(t, "conversationsHint")} />
@@ -218,7 +225,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
                     {!parsed.includedCredits.valid && <p className="field-error" role="alert">{parsed.includedCredits.error}</p>}
                     {parsed.includedCredits.clampedTo !== null && <p className="field-note">{S(t, "clampedTo", { x: fmtInt(parsed.includedCredits.clampedTo) })}</p>}
                   </div>
-                  <Field id="discount-pct" k="discount" />
+                  <Field id="discount-pct" k="discount" hint={parsed.discount.valid && parsed.discount.value > 100 ? S(t, "clampedTo", { x: "100%" }) : undefined} />
                   <div className="field">
                     <label htmlFor="contracted-pack-rate">{S(t, "contracted-pack-rate")}</label>
                     <input id="contracted-pack-rate" name="contracted-pack-rate" inputMode="decimal" value={text.contractRate} aria-invalid={!rateValid} aria-describedby="contracted-pack-rate-note" onChange={(e) => setText((p) => ({ ...p, contractRate: e.target.value }))} />
@@ -253,9 +260,9 @@ export default function HomePage({ content, config }: { content: PageContent; co
                     {m.id === est.cheapest && <span className="tick" role="img" aria-label={S(t, "cheapestAria")}>✓</span>}
                   </div>
                   <div className="mode-figures">
-                    <span className="mode-monthly">{money(shown[`${m.id}-m`] ?? m.monthly, currency)}</span>
-                    <span className="mode-period">{S(t, "perMonth", { m: money(shown[`${m.id}-m`] ?? m.monthly, currency) })}</span>
-                    <span className="mode-yearly">{m.id === "user" && input.users === 0 ? S(t, "usageOnlyYear", { y: money(shown[`${m.id}-y`] ?? m.yearly, currency) }) : S(t, "perYear", { y: money(shown[`${m.id}-y`] ?? m.yearly, currency) })}</span>
+                    <span className="mode-monthly">{moneyShown(shown[`${m.id}-m`] ?? m.monthly, currency)}</span>
+                    <span className="mode-period">{S(t, "perMonth", { m: moneyShown(shown[`${m.id}-m`] ?? m.monthly, currency) })}</span>
+                    <span className="mode-yearly">{m.id === "user" && input.users === 0 ? S(t, "usageOnlyYear", { y: moneyShown(shown[`${m.id}-y`] ?? m.yearly, currency) }) : S(t, "perYear", { y: moneyShown(shown[`${m.id}-y`] ?? m.yearly, currency) })}</span>
                   </div>
                   <p className="mode-detail">{m.detail}</p>
                   <p className="mode-unit">{S(t, "unitCost")}: {m.unit}</p>
@@ -270,10 +277,12 @@ export default function HomePage({ content, config }: { content: PageContent; co
               ))}
             </div>
 
-            <p className="credits-line">{S(t, "creditsLine", { base: fmtInt(est.baseCredits), buffer: fmtInt(est.bufferCredits), total: fmtInt(est.credits), included: fmtInt(est.includedApplied), billable: fmtInt(est.billable) })}</p>
+            <p className="credits-line">{est.bufferCredits > 0
+              ? S(t, "creditsLine", { base: fmtInt(est.baseCredits), buffer: fmtInt(est.bufferCredits), included: fmtInt(est.includedApplied), billable: fmtInt(est.billable) })
+              : S(t, "creditsLineNoBuffer", { base: fmtInt(est.baseCredits), included: fmtInt(est.includedApplied), billable: fmtInt(est.billable) })}</p>
 
             <div className="tool-actions">
-              <a className="btn btn-primary" download="agentforce-cost-estimate.csv" href={`data:text/csv;charset=utf-8,${encodeURIComponent(toCsv(est, input))}`} data-tool-primary>{S(t, "downloadCsv")}</a>
+              <a className="btn btn-primary" download="agentforce-cost-estimate.csv" href={csvUrl} data-tool-primary>{S(t, "downloadCsv")}</a>
               <button type="button" className="btn btn-secondary" onClick={() => copy("summary")}>{copied === "summary" ? S(t, "copied") : S(t, "copySummary")}</button>
               <button type="button" className="btn btn-secondary" onClick={() => copy("link")}>{copied === "link" ? S(t, "copied") : S(t, "copyLink")}</button>
             </div>
@@ -325,9 +334,9 @@ export default function HomePage({ content, config }: { content: PageContent; co
                 <tr key={r.actions}>
                   <th scope="row">{r.actions}</th>
                   <td>{fmtInt(r.billable)}</td>
-                  <td>{money(r.modes[0].monthly, currency)}</td>
-                  <td>{money(r.modes[1].monthly, currency)}</td>
-                  <td>{money(r.modes[2].monthly, currency)}</td>
+                  <td>{moneyShown(r.modes[0].monthly, currency)}</td>
+                  <td>{moneyShown(r.modes[1].monthly, currency)}</td>
+                  <td>{moneyShown(r.modes[2].monthly, currency)}</td>
                 </tr>
               ))}
             </tbody>

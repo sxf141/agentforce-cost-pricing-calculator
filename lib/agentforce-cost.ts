@@ -207,6 +207,12 @@ export function money(usd: number, currency: CurrencyCode): string {
   return `${sym}${v < 1 && v > 0 ? v.toFixed(3) : Math.round(v).toLocaleString("en-US")}`;
 }
 
+/** Same format, but the value is already in the currency's own units (no conversion). */
+export function moneyShown(v: number, currency: CurrencyCode): string {
+  const sym = CURRENCIES[currency].symbol;
+  return `${sym}${v < 1 && v > 0 ? v.toFixed(3) : Math.round(v).toLocaleString("en-US")}`;
+}
+
 export function csv(e: Estimate, i: ToolInput): string {
   const head = ["Mode", "Monthly", "Yearly", "Basis", "How it is worked out"];
   const body = e.modes.map((r) => [MODES.find((x) => x.id === r.id)?.label, r.monthly, r.yearly, r.basis === "calculated" ? "Calculated" : "Modelled", `"${r.detail.replace(/"/g, "'")}"`]);
@@ -225,7 +231,7 @@ export function summaryLines(e: Estimate, i: ToolInput): string[] {
   const out = [
     `Agentforce cost estimate: ${i.conversations.toLocaleString("en-US")} conversations a month, ${i.actions} actions each${i.voice ? `, ${i.voice} voice actions` : ""}`,
   ];
-  for (const m of e.modes) out.push(`${modeName(m)}: ${money(m.monthly, cur)} a month, ${money(m.yearly, cur)} a year`);
+  for (const m of e.modes) out.push(`${modeName(m)}: ${moneyShown(m.monthly, cur)} a month, ${moneyShown(m.yearly, cur)} a year`);
   out.push(e.recommend ? `${e.recommend.premise}` : "", `Credits used: ${fmtInt(e.credits)}; billable after included credits: ${fmtInt(e.billable)}`, `List prices only, before any negotiated discount, tax or add-ons. Checked ${RATE_CHECKED_AT}.`);
   return out.filter(Boolean);
 }
