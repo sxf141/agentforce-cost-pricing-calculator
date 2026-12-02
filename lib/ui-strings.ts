@@ -14,6 +14,10 @@ export type UiStrings = {
   "actions-per-conversationSliderValue": string;
   clampedTo: string;
   "included-credits-per-month": string;
+  "voice-actions-per-conversation": string;
+  "employee-users": string;
+  "discount-pct": string;
+  modesLabel: string;
 "contracted-pack-rate": string;
   "conversations-per-month": string;
   "actions-per-conversation": string;
@@ -117,7 +121,7 @@ export type UiStrings = {
   copiedSummaryAria: string;
   notIncludedTitle: string;
   notIncluded: string;
-  rateNote: (date: string) => string;
+  rateNote: (vars: { date: string }) => string;
   closingTitle: string;
   closingBody: string;
   closingCta: string;
@@ -145,6 +149,10 @@ export function uiStringsFor(language: SiteLocale | string): UiStrings {
     "actions-per-conversationSliderValue": "{n} actions",
     clampedTo: "Clamped to {x}. Enter a smaller number if that is not what you meant.",
     "included-credits-per-month": "Included credits a month",
+    "voice-actions-per-conversation": "Voice actions per conversation",
+    "employee-users": "Employee user licenses",
+    "discount-pct": "Contracted discount (%)",
+    modesLabel: "Buying models compared",
 "contracted-pack-rate": "Contracted price per 100,000 Flex Credits (USD)",
     "conversations-per-month": "Conversations a month",
     "actions-per-conversation": "Actions per conversation",
@@ -232,7 +240,7 @@ export function uiStringsFor(language: SiteLocale | string): UiStrings {
     exportCsv: "Export CSV",
     copyFailed: "Copy failed. Select the summary and copy it by hand.",
     examplesTitle: "Run a Salesforce example",
-    runExample: "Run",
+    runExample: "Run: {title}",
     assumptions: "Assumptions",
     excludedTitle: "Not in this estimate",
     sourcesNote: "Where sources disagree, Salesforce's pricing page is the reference; this page says when a figure is modelled.",
@@ -248,7 +256,7 @@ export function uiStringsFor(language: SiteLocale | string): UiStrings {
     copiedSummaryAria: "Summary copied to the clipboard",
     notIncludedTitle: "Not in this estimate:",
     notIncluded: "Data 360, implementation, integrations, phone numbers and taxes.",
-    rateNote: (date: string) => `Rates checked ${date}.`,
+    rateNote: ({ date }: { date: string }) => `Rates checked ${date}.`,
     closingTitle: "Estimate your monthly cost",
     closingBody: "Type the usage you expect into the calculator on this page and read your figure in seconds.",
     closingCta: "Open the calculator",

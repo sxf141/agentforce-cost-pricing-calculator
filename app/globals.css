@@ -295,3 +295,65 @@ table.data td { overflow-wrap: anywhere; }
 
 .unit-table { margin: var(--s-5) 0 0; }
 .unit-note, .unit-caption { color: var(--ink-2); }
+
+/* The calculator's classes are hyphenated; these rules bind them (the .mode__
+   rules above are for an older markup and no longer match). Kept compact so
+   the whole input -> result -> export loop fits one 1440x900 screen (P4). */
+.reco { font-size: 13px; margin: 0 0 10px; color: var(--ink); }
+.rates-checked { font-size: 12px; color: var(--ink-2); margin: 0 0 10px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
+.mode { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.mode-cheapest { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+.mode-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 700; font-size: 13px; }
+.mode-head .badge { font-size: 11px; color: var(--brand); font-weight: 700; }
+.mode-monthly { font-size: 22px; font-weight: 700; line-height: 1.2; margin: 2px 0 0; }
+.mode-detail, .mode-unit { font-size: 12px; color: var(--ink-2); margin: 2px 0 0; }
+.mode-facts { font-size: 11.5px; color: var(--ink-2); margin: 6px 0 0; padding: 0; list-style: none; }
+.mode-facts li { margin: 0; }
+.mode.flash { animation: modeflash 900ms ease-out; }
+@keyframes modeflash { 0% { background: #dcebe7; } 100% { background: var(--bg); } }
+.credits-line { font-size: 12px; color: var(--ink-2); margin: 10px 0 0; }
+.tool-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.tool-actions .btn { min-height: 44px; }
+details.more, details.assumptions { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 10px 0 0; background: var(--surface); }
+details.more > summary, details.assumptions > summary { cursor: pointer; font-weight: 600; font-size: var(--small); color: var(--ink); }
+details.more[open] > summary, details.assumptions[open] > summary { margin-bottom: 8px; }
+/* The range control itself needs a visible edge >=3:1 against white (WCAG 1.4.11). */
+.slider-row input[type="range"] {
+  width: 100%; height: 28px; margin: 0; padding: 0;
+  background: var(--bg); border: 2px solid var(--ink-2); border-radius: 10px;
+  appearance: none; -webkit-appearance: none;
+}
+.slider-row input[type="range"]::-webkit-slider-runnable-track { height: 6px; background: var(--line); border-radius: 3px; border: none; }
+.slider-row input[type="range"]::-moz-range-track { height: 6px; background: var(--line); border-radius: 3px; border: none; }
+.slider-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--brand); border: 2px solid var(--ink); }
+.slider-row input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--brand); border: 2px solid var(--ink); }
+@media (max-width: 900px) { .modes { grid-template-columns: 1fr; } }
+
+/* B4: pin the tool's blocks into the two columns so rows don't stretch
+   to the tallest sibling and the loop stays inside one 1440x900 screen. */
+.tool { align-items: start; }
+.tool-form { grid-column: 1; grid-row: 1 / span 6; align-self: start; }
+.tool > .reco, .tool > .sr-only { grid-column: 2; grid-row: 1; align-self: start; }
+.tool > .rates-checked { grid-column: 2; grid-row: 2; align-self: start; }
+.tool > .modes { grid-column: 2; grid-row: 3; align-self: start; }
+.tool > .credits-line { grid-column: 2; grid-row: 4; align-self: start; }
+.tool > .tool-actions, .tool > .assumptions { grid-column: 2; grid-row: 5; align-self: start; }
+.tool > .assumptions { grid-row: 6; }
+.tool > .credits-line { margin: 0; }
+@media (max-width: 900px) {
+  .tool { grid-template-columns: 1fr; }
+  .tool-form, .tool > * { grid-column: 1; grid-row: auto; }
+}
+
+/* B4 continued: compact the mode cards so the loop clears one screen. */
+.mode { padding: 8px 10px; }
+.mode-monthly { font-size: 20px; }
+.mode-facts div { display: flex; gap: 6px; flex-wrap: wrap; }
+.mode-facts dt::after { content: ":"; }
+.mode-basis { margin: 4px 0 0; }
+.tool { row-gap: 14px; }
+.tool > .assumptions { margin-top: 0; }
+
+/* Screen-reader-only: the aria-live status must never paint over visible text. */
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

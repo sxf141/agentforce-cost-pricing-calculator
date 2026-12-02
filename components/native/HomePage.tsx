@@ -12,7 +12,7 @@ import UnitTable from "./UnitTable";
 import {
   CURRENCIES, DEFAULTS, EXCLUDED_ITEMS, OFFICIAL_EXAMPLES as OFFICIAL_EXAMPLES_DEF, INCLUDED_CREDIT_PACKS, MODES, RATE_CHECKED_AT,
   actionsTable, estimate, fmtInt, money, moneyShown, parseField, summaryLines, toCsv,
-  type CurrencyCode, type ToolInput,
+  type CurrencyCode, type Parsed, type ToolInput,
 } from "../../lib/agentforce-cost";
 
 type Str = string | ((...a: unknown[]) => string);
@@ -59,20 +59,51 @@ function readHash(): Partial<TextField> & { currency?: CurrencyCode; buffer?: bo
   };
 }
 
+// Module scope so its identity is stable across renders: a component defined
+// inside HomePage is a new type on every render and remounts every input,
+// which breaks focus, checkboxes and QA's real-use controls.
+type FieldProps = {
+  id: string; k: FieldKey; hint?: string;
+  t: Bag; text: TextField; parsed: Record<FieldKey, Parsed>;
+  setField: (k: FieldKey, v: string) => void; setNumber: (k: FieldKey, v: number) => void;
+};
+function ToolField({ id, k, hint, t, text, parsed, setField, setNumber }: FieldProps) {
+  const p = parsed[k];
+  const slider = k === "conversations" || k === "actions";
+  const f = FIELDS.find((x) => x.id === id)!;
+  return (
+    <div className={`field${p.valid ? "" : " field-invalid"}${p.clampedTo !== null ? " field-clamped" : ""}`}>
+      <label htmlFor={id}>{S(t, id)}</label>
+      <input id={id} name={id} inputMode="decimal" autoComplete="off" value={text[k]} aria-invalid={!p.valid} aria-describedby={p.valid ? undefined : `${id}-error`} onChange={(e) => setField(k, e.target.value)} />
+      {slider && (
+        <div className="slider-row">
+          <input type="range" id={`${id}-slider`} min={k === "actions" ? 1 : 0} max={f.max} step={f.step} value={Math.min(f.max, p.valid ? p.value : 0)} aria-label={S(t, `${id}Slider`)} aria-valuetext={S(t, `${id}SliderValue`, { n: fmtInt(p.value) })} onChange={(e) => setNumber(k, Number(e.target.value))} />
+          <output htmlFor={`${id}-slider`}>{fmtInt(p.value)}</output>
+        </div>
+      )}
+      {p.clampedTo !== null && <p className="field-note">{S(t, "clampedTo", { x: fmtInt(p.clampedTo) })}</p>}
+      {!p.valid && <p className="field-error" id={`${id}-error`} role="alert">{p.error ?? S(t, "notANumber")}</p>}
+      {hint && p.valid && <p className="field-note">{hint}</p>}
+    </div>
+  );
+}
+
 export default function HomePage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor("en") as unknown as Bag;
-  const init = typeof window !== "undefined" ? readHash() : {};
+  // First render (server and client) uses the defaults only: reading the URL hash
+  // here would make the client's first render differ from the server's HTML and
+  // break hydration. The hash is applied once, after mount.
   const [text, setText] = useState<TextField>({
-    conversations: init.conversations ?? String(DEFAULTS.conversations),
-    actions: init.actions ?? String(DEFAULTS.actions),
-    voice: init.voice ?? String(DEFAULTS.voice),
-    users: init.users ?? String(DEFAULTS.users),
-    includedCredits: init.includedCredits ?? String(DEFAULTS.includedCredits),
-    discount: init.discount ?? String(DEFAULTS.discount),
-    contractRate: init.contractRate ?? String(DEFAULTS.contractRate),
+    conversations: String(DEFAULTS.conversations),
+    actions: String(DEFAULTS.actions),
+    voice: String(DEFAULTS.voice),
+    users: String(DEFAULTS.users),
+    includedCredits: String(DEFAULTS.includedCredits),
+    discount: String(DEFAULTS.discount),
+    contractRate: String(DEFAULTS.contractRate),
   });
-  const [currency, setCurrency] = useState<CurrencyCode>(init.currency && CURRENCIES[init.currency] ? init.currency : DEFAULTS.currency);
-  const [buffer, setBuffer] = useState<boolean>(init.buffer ?? DEFAULTS.buffer);
+  const [currency, setCurrency] = useState<CurrencyCode>(DEFAULTS.currency);
+  const [buffer, setBuffer] = useState<boolean>(DEFAULTS.buffer);
   const [copied, setCopied] = useState<"" | "link" | "summary">("");
   const [shown, setShown] = useState<Record<string, number>>({});
   const [flash, setFlash] = useState<Record<string, boolean>>({});
@@ -92,12 +123,39 @@ export default function HomePage({ content, config }: { content: PageContent; co
   const table = useMemo(() => actionsTable(input), [input]);
   const label = (id: string) => MODES.find((m) => m.id === id)?.label ?? id;
 
-  // The CSV is a real blob URL, rebuilt when the estimate changes (T6).
-  const csvUrl = useMemo(
-    () => URL.createObjectURL(new Blob([toCsv(est, input)], { type: "text/csv;charset=utf-8" })),
-    [est, input],
-  );
-  useEffect(() => () => { URL.revokeObjectURL(csvUrl); }, [csvUrl]);
+  // Shared parameters arrive by link: apply the URL hash once, after mount, so
+  // hydration always matches the server HTML.
+  useEffect(() => {
+    const init = readHash();
+    if (init.conversations !== undefined || init.actions !== undefined || init.voice !== undefined
+      || init.users !== undefined || init.includedCredits !== undefined || init.discount !== undefined
+      || init.contractRate !== undefined || init.currency !== undefined || init.buffer !== undefined) {
+      setText((s) => ({
+        conversations: init.conversations ?? s.conversations,
+        actions: init.actions ?? s.actions,
+        voice: init.voice ?? s.voice,
+        users: init.users ?? s.users,
+        includedCredits: init.includedCredits ?? s.includedCredits,
+        discount: init.discount ?? s.discount,
+        contractRate: init.contractRate ?? s.contractRate,
+      }));
+      if (init.currency && CURRENCIES[init.currency]) setCurrency(init.currency);
+      if (init.buffer !== undefined) setBuffer(init.buffer);
+    }
+  }, []);
+
+  // Download CSV (T6): the blob is created in the click handler, in the
+  // visitor's browser, never during server rendering.
+  const downloadCsv = useCallback(() => {
+    const url = URL.createObjectURL(new Blob([toCsv(est, input)], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "agentforce-cost-estimate.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }, [est, input]);
 
   // The 300 ms count-up (I4): each figure rolls from the value it had to the new one.
   useEffect(() => {
@@ -173,27 +231,6 @@ export default function HomePage({ content, config }: { content: PageContent; co
   const stale = invalid.length > 0 || !rateValid;
   const outOfDate = stale && est.ok;
 
-  const Field = ({ id, k, hint }: { id: string; k: FieldKey; hint?: string }) => {
-    const p = parsed[k];
-    const slider = k === "conversations" || k === "actions";
-    const f = FIELDS.find((x) => x.id === id)!;
-    return (
-      <div className={`field${p.valid ? "" : " field-invalid"}${p.clampedTo !== null ? " field-clamped" : ""}`}>
-        <label htmlFor={id}>{S(t, id)}</label>
-        <input id={id} name={id} inputMode="decimal" autoComplete="off" value={text[k]} aria-invalid={!p.valid} aria-describedby={p.valid ? undefined : `${id}-error`} onChange={(e) => setField(k, e.target.value)} />
-        {slider && (
-          <div className="slider-row">
-            <input type="range" id={`${id}-slider`} min={k === "actions" ? 1 : 0} max={f.max} step={f.step} value={Math.min(f.max, p.valid ? p.value : 0)} aria-label={S(t, `${id}Slider`)} aria-valuetext={S(t, `${id}SliderValue`, { n: fmtInt(p.value) })} onChange={(e) => setNumber(k, Number(e.target.value))} />
-            <output htmlFor={`${id}-slider`}>{fmtInt(p.value)}</output>
-          </div>
-        )}
-        {p.clampedTo !== null && <p className="field-note">{S(t, "clampedTo", { x: fmtInt(p.clampedTo) })}</p>}
-        {!p.valid && <p className="field-error" id={`${id}-error`} role="alert">{p.error ?? S(t, "notANumber")}</p>}
-        {hint && p.valid && <p className="field-note">{hint}</p>}
-      </div>
-    );
-  };
-
   return (
     <SiteFrame config={config}>
     <main id="main" className="home">
@@ -206,14 +243,14 @@ export default function HomePage({ content, config }: { content: PageContent; co
           <div className="tool" id="agentforce-cost-estimator" data-tool-id="agentforce-cost-estimator" data-capability="agentforce-cost-estimator" data-operation="calculate" data-state={stale ? "invalid" : "answered"}>
             <form className="tool-form" onSubmit={(e) => e.preventDefault()} aria-label={S(t, "toolLabel")}>
               <div className="fields-main">
-                <Field id="conversations-per-month" k="conversations" hint={S(t, "conversationsHint")} />
-                <Field id="actions-per-conversation" k="actions" hint={S(t, "actionsHint")} />
+                <ToolField t={t} text={text} parsed={parsed} setField={setField} setNumber={setNumber} id="conversations-per-month" k="conversations" hint={S(t, "conversationsHint")} />
+                <ToolField t={t} text={text} parsed={parsed} setField={setField} setNumber={setNumber} id="actions-per-conversation" k="actions" hint={S(t, "actionsHint")} />
               </div>
               <details className="more">
                 <summary>{S(t, "moreOptions")}</summary>
                 <div className="fields-more">
-                  <Field id="voice-actions-per-conversation" k="voice" />
-                  <Field id="employee-users" k="users" />
+                  <ToolField t={t} text={text} parsed={parsed} setField={setField} setNumber={setNumber} id="voice-actions-per-conversation" k="voice" />
+                  <ToolField t={t} text={text} parsed={parsed} setField={setField} setNumber={setNumber} id="employee-users" k="users" />
                   <div className="field">
                     <label htmlFor="included-credits-per-month">{S(t, "included-credits-per-month")}</label>
                     <input id="included-credits-per-month" name="included-credits-per-month" inputMode="numeric" value={text.includedCredits} aria-invalid={!parsed.includedCredits.valid} onChange={(e) => setField("includedCredits", e.target.value)} />
@@ -225,7 +262,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
                     {!parsed.includedCredits.valid && <p className="field-error" role="alert">{parsed.includedCredits.error}</p>}
                     {parsed.includedCredits.clampedTo !== null && <p className="field-note">{S(t, "clampedTo", { x: fmtInt(parsed.includedCredits.clampedTo) })}</p>}
                   </div>
-                  <Field id="discount-pct" k="discount" hint={parsed.discount.valid && parsed.discount.value > 100 ? S(t, "clampedTo", { x: "100%" }) : undefined} />
+                  <ToolField t={t} text={text} parsed={parsed} setField={setField} setNumber={setNumber} id="discount-pct" k="discount" hint={parsed.discount.valid && parsed.discount.value > 100 ? S(t, "clampedTo", { x: "100%" }) : undefined} />
                   <div className="field">
                     <label htmlFor="contracted-pack-rate">{S(t, "contracted-pack-rate")}</label>
                     <input id="contracted-pack-rate" name="contracted-pack-rate" inputMode="decimal" value={text.contractRate} aria-invalid={!rateValid} aria-describedby="contracted-pack-rate-note" onChange={(e) => setText((p) => ({ ...p, contractRate: e.target.value }))} />
@@ -261,7 +298,6 @@ export default function HomePage({ content, config }: { content: PageContent; co
                   </div>
                   <div className="mode-figures">
                     <span className="mode-monthly">{moneyShown(shown[`${m.id}-m`] ?? m.monthly, currency)}</span>
-                    <span className="mode-period">{S(t, "perMonth", { m: moneyShown(shown[`${m.id}-m`] ?? m.monthly, currency) })}</span>
                     <span className="mode-yearly">{m.id === "user" && input.users === 0 ? S(t, "usageOnlyYear", { y: moneyShown(shown[`${m.id}-y`] ?? m.yearly, currency) }) : S(t, "perYear", { y: moneyShown(shown[`${m.id}-y`] ?? m.yearly, currency) })}</span>
                   </div>
                   <p className="mode-detail">{m.detail}</p>
@@ -282,7 +318,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
               : S(t, "creditsLineNoBuffer", { base: fmtInt(est.baseCredits), included: fmtInt(est.includedApplied), billable: fmtInt(est.billable) })}</p>
 
             <div className="tool-actions">
-              <a className="btn btn-primary" download="agentforce-cost-estimate.csv" href={csvUrl} data-tool-primary>{S(t, "downloadCsv")}</a>
+              <button type="button" className="btn btn-primary" onClick={downloadCsv} data-tool-primary>{S(t, "downloadCsv")}</button>
               <button type="button" className="btn btn-secondary" onClick={() => copy("summary")}>{copied === "summary" ? S(t, "copied") : S(t, "copySummary")}</button>
               <button type="button" className="btn btn-secondary" onClick={() => copy("link")}>{copied === "link" ? S(t, "copied") : S(t, "copyLink")}</button>
             </div>

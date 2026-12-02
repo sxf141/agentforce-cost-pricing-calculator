@@ -2,7 +2,7 @@
 // Prices are Salesforce's published list prices as the approved copy records
 // them (content/home.json rate-log). When a source disagrees with Salesforce's
 // pricing page, that page wins; RATE_CHECKED_AT is the date the copy was checked.
-export const RATE_CHECKED_AT = "2025-12-01";
+export const RATE_CHECKED_AT = "2026-12-01";
 
 export const CREDIT_USD = 0.005; // $500 per 100,000 Flex Credits
 export const CREDITS_STANDARD = 20;

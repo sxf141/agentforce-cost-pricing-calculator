@@ -81,7 +81,7 @@
           {
             "cells": [
               "Flex Credits",
-              "$500 per 100,000 credits",
+              "$500 per 100k credits",
               "Usable across actions, prompts, translations and voice actions"
             ],
             "status": "working",
@@ -95,7 +95,7 @@
           {
             "cells": [
               "Standard agent action",
-              "20 credits ($0.10)",
+              "20 Flex Credits per action",
               "One action in production, such as a knowledge answer or record update"
             ],
             "status": "working",
@@ -109,7 +109,7 @@
           {
             "cells": [
               "Voice action",
-              "30 credits ($0.15)",
+              "30 Flex Credits per voice action",
               "One action on an Agentforce Voice call"
             ],
             "status": "working",
