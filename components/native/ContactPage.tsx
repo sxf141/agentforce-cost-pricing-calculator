@@ -4,8 +4,10 @@ import { useState, type FormEvent } from "react";
 import type { PageContent } from "../../lib/content";
 import { uiStringsFor, type UiStrings } from "../../lib/ui-strings";
 import { richText } from "../../lib/rich-text";
+import type { SiteConfig } from "../../lib/site-config";
+import { SiteFrame } from "../site/SiteFrame";
 
-export default function ContactPage({ content }: { content: PageContent }) {
+export default function ContactPage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor("en");
   const t = strings as unknown as Record<string, string>;
   const [status, setStatus] = useState("");
@@ -24,6 +26,7 @@ export default function ContactPage({ content }: { content: PageContent }) {
     setBusy(false);
   };
   return (
+    <SiteFrame config={config}>
     <main id="main" className="wrap contact">
       <header className="page-head">
         <h1>{content.h1}</h1>
@@ -57,5 +60,6 @@ export default function ContactPage({ content }: { content: PageContent }) {
         </aside>
       </div>
     </main>
+    </SiteFrame>
   );
 }

@@ -15,6 +15,8 @@ export type UiStrings = {
   clampedTo: string;
   "included-credits-per-month": string;
 "contracted-pack-rate": string;
+  "conversations-per-month": string;
+  "actions-per-conversation": string;
   contractRateNote: string;
   safetyBuffer: string;
   cheapestAria: string;
@@ -118,6 +120,7 @@ export type UiStrings = {
   closingBody: string;
   closingCta: string;
   legalToc: string;
+  legalUpdated: string;
   backToTool: string;
   contactName: string;
   contactEmail: string;
@@ -141,6 +144,8 @@ export function uiStringsFor(language: SiteLocale | string): UiStrings {
     clampedTo: "Clamped to {x}. Enter a smaller number if that is not what you meant.",
     "included-credits-per-month": "Included credits a month",
 "contracted-pack-rate": "Contracted price per 100,000 Flex Credits (USD)",
+    "conversations-per-month": "Conversations a month",
+    "actions-per-conversation": "Actions per conversation",
     contractRateNote: "List price is $500. Enter your contract's rate if you negotiated one; every other price stays at list.",
     safetyBuffer: "Add a {pct}% safety buffer",
     cheapestAria: "Cheapest at this volume",
@@ -194,7 +199,7 @@ export function uiStringsFor(language: SiteLocale | string): UiStrings {
     resultLabel: "Your estimate",
     monthlyCost: "Estimated monthly cost",
     perMonth: "a month",
-    perYear: "a year",
+    perYear: "{y} a year",
     credits: "credits a month",
     billableCredits: "billable credits",
     bufferCredits: "with the 15% margin",
@@ -244,6 +249,7 @@ export function uiStringsFor(language: SiteLocale | string): UiStrings {
     closingBody: "Type the usage you expect into the calculator on this page and read your figure in seconds.",
     closingCta: "Open the calculator",
     legalToc: "On this page",
+    legalUpdated: "Last updated {date}",
     backToTool: "Back to the calculator",
     contactName: "Your name",
     contactEmail: "Email for the reply",

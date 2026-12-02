@@ -4,7 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import Link from "next/link";
 import type { PageContent } from "../../lib/content";
 import { uiStringsFor, type UiStrings } from "../../lib/ui-strings";
+import type { SiteConfig } from "../../lib/site-config";
+import { SiteFrame } from "../site/SiteFrame";
 import { richText } from "../../lib/rich-text";
+import ModeFigure from "./ModeFigure";
+import UnitTable from "./UnitTable";
 import {
   CURRENCIES, DEFAULTS, EXCLUDED_ITEMS, OFFICIAL_EXAMPLES as OFFICIAL_EXAMPLES_DEF, INCLUDED_CREDIT_PACKS, MODES, RATE_CHECKED_AT,
   actionsTable, estimate, fmtInt, money, parseField, summaryLines, toCsv,
@@ -55,7 +59,7 @@ function readHash(): Partial<TextField> & { currency?: CurrencyCode; buffer?: bo
   };
 }
 
-export default function HomePage({ content }: { content: PageContent }) {
+export default function HomePage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor("en") as unknown as Bag;
   const init = typeof window !== "undefined" ? readHash() : {};
   const [text, setText] = useState<TextField>({
@@ -184,6 +188,7 @@ export default function HomePage({ content }: { content: PageContent }) {
   };
 
   return (
+    <SiteFrame config={config}>
     <main id="main" className="home">
       <section className="hero" aria-labelledby="hero-title">
         <div className="wrap hero-grid">
@@ -239,6 +244,7 @@ export default function HomePage({ content }: { content: PageContent }) {
             </p>
             <p ref={live} className="sr-only" role="status" aria-live="polite" />
 
+            <p className="rates-checked" data-testid="rates-checked">{S(t, "checked", { date: RATE_CHECKED_AT })}</p>
             <div className="modes" role="group" aria-label={S(t, "modesLabel")}>
               {est.modes.map((m) => (
                 <div key={m.id} className={`mode${m.id === est.cheapest ? " mode-cheapest" : ""}${flash[m.id] ? " flash" : ""}`} data-mode={m.id}>
@@ -248,7 +254,7 @@ export default function HomePage({ content }: { content: PageContent }) {
                   </div>
                   <div className="mode-figures">
                     <span className="mode-monthly">{money(shown[`${m.id}-m`] ?? m.monthly, currency)}</span>
-                    <span className="mode-period">{S(t, "perMonth")}</span>
+                    <span className="mode-period">{S(t, "perMonth", { m: money(shown[`${m.id}-m`] ?? m.monthly, currency) })}</span>
                     <span className="mode-yearly">{S(t, "perYear", { y: money(shown[`${m.id}-y`] ?? m.yearly, currency) })}</span>
                   </div>
                   <p className="mode-detail">{m.detail}</p>
@@ -259,7 +265,6 @@ export default function HomePage({ content }: { content: PageContent }) {
                   </dl>
                   <p className="mode-basis">
                     <span className={`tag tag-${m.basis}`}>{S(t, m.basis)}</span>
-                    <time dateTime={RATE_CHECKED_AT}>{S(t, "checked", { date: RATE_CHECKED_AT })}</time>
                   </p>
                 </div>
               ))}
@@ -339,6 +344,7 @@ export default function HomePage({ content }: { content: PageContent }) {
         </section>
       ) : null}
     </main>
+    </SiteFrame>
   );
 }
 
@@ -349,10 +355,18 @@ function HomeSection({ sec }: { sec: PageContent["sections"][number] }) {
     <section className="wrap section" id={s.id} aria-labelledby={`sec-${s.id}`}>
       {s.title ? <h2 id={`sec-${s.id}`}>{s.title}</h2> : null}
       {s.body ? <p className="section-body">{richText(s.body)}</p> : null}
+      {s.id === "how-it-works" ? (
+        <ModeFigure input={{ ...OFFICIAL_EXAMPLES_DEF[0], includedCredits: 0, currency: "USD" as const, buffer: false, discount: 0, contractRate: 500 }} caption="The same workload — 600 conversations × 2 actions a month — priced under each buying model at list rates." />
+      ) : null}
+      {s.id === "pricing-models" && s.items?.length ? <ModeFigure input={{ conversations: 5000, actions: 5, voice: 0, users: 10, includedCredits: 0, currency: "USD", buffer: false, discount: 0, contractRate: 500 }} caption="At scale the ranking flips: 5,000 conversations × 5 actions with 10 licensed users, priced under each buying model." /> : null}
       {s.steps?.length ? (
         <ol className="steps">{s.steps.map((st) => <li key={st.title}><h3>{st.title}</h3><p>{richText(st.body)}</p></li>)}</ol>
       ) : null}
-      {s.items?.length ? (
+      {s.id === "buying-models" && s.items?.length ? (
+        <dl className="defs">{s.items.map((it) => <div key={it.title} className="def"><dt>{it.title}</dt><dd>{richText(it.body)}</dd></div>)}</dl>
+      ) : null}
+      {s.id === "buying-models" ? <UnitTable /> : null}
+      {s.items?.length && s.id !== "buying-models" ? (
         <div className="cards">{s.items.map((it) => <article key={it.title} className="card"><h3>{it.title}</h3><p>{richText(it.body)}</p></article>)}</div>
       ) : null}
       {s.table?.rows?.length ? (

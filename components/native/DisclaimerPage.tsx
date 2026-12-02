@@ -2,7 +2,10 @@ import React from "react";
 import { richText } from "../../lib/rich-text";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { RATE_CHECKED_AT } from "../../lib/agentforce-cost";
 import type { PageContent } from "../../lib/content";
+import type { SiteConfig } from "../../lib/site-config";
+import { SiteFrame } from "../site/SiteFrame";
 import { uiStringsFor, type UiStrings } from "../../lib/ui-strings";
 
 export function LegalBody({ content, intro }: { content: PageContent; intro?: ReactNode }) {
@@ -38,6 +41,7 @@ export function LegalBody({ content, intro }: { content: PageContent; intro?: Re
           ))}
         </div>
       </div>
+      <p className="legal-updated small"><time dateTime={RATE_CHECKED_AT}>{t.legalUpdated.replace("{date}", RATE_CHECKED_AT)}</time></p>
       <p className="legal-foot"><Link href="/">{content.ctas?.[0]?.label ?? "Back to the calculator"}</Link></p>
     </article>
   );
