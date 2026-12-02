@@ -255,7 +255,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
                   <div className="mode-figures">
                     <span className="mode-monthly">{money(shown[`${m.id}-m`] ?? m.monthly, currency)}</span>
                     <span className="mode-period">{S(t, "perMonth", { m: money(shown[`${m.id}-m`] ?? m.monthly, currency) })}</span>
-                    <span className="mode-yearly">{S(t, "perYear", { y: money(shown[`${m.id}-y`] ?? m.yearly, currency) })}</span>
+                    <span className="mode-yearly">{m.id === "user" && input.users === 0 ? S(t, "usageOnlyYear", { y: money(shown[`${m.id}-y`] ?? m.yearly, currency) }) : S(t, "perYear", { y: money(shown[`${m.id}-y`] ?? m.yearly, currency) })}</span>
                   </div>
                   <p className="mode-detail">{m.detail}</p>
                   <p className="mode-unit">{S(t, "unitCost")}: {m.unit}</p>

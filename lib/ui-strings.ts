@@ -71,6 +71,7 @@ export type UiStrings = {
   monthlyCost: string;
   perMonth: string;
   perYear: string;
+  usageOnlyYear: string;
   credits: string;
   billableCredits: string;
   bufferCredits: string;
@@ -200,6 +201,7 @@ export function uiStringsFor(language: SiteLocale | string): UiStrings {
     monthlyCost: "Estimated monthly cost",
     perMonth: "a month",
     perYear: "{y} a year",
+    usageOnlyYear: "{y} a year, all of it usage credits",
     credits: "credits a month",
     billableCredits: "billable credits",
     bufferCredits: "with the 15% margin",

@@ -42,7 +42,6 @@ li { margin-bottom: var(--s-1); }
 .container { max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
 .wrap { max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); width: 100%; }
 .hero .wrap, .page-head-wrap { padding-inline: clamp(16px, 4vw, 32px); }
-.faq { padding-inline: clamp(16px, 4vw, 32px); }
 main { display: block; }
 section { padding-block: var(--s-7); }
 .num { font-variant-numeric: tabular-nums; }
@@ -169,7 +168,7 @@ details.disclosure__body { padding: 0 var(--s-4) var(--s-4); }
 .prose { max-width: 72ch; margin-inline: auto; }
 .prose > :first-child { margin-top: 0; }
 .lead-row { display: grid; grid-template-columns: minmax(0, 72ch) minmax(0, 1fr); gap: var(--s-6); align-items: start; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: var(--s-4) var(--s-5); margin: var(--s-5) 0 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(430px, 100%), 1fr)); gap: var(--s-4) var(--s-5); margin: var(--s-5) 0 0; }
 .defs { display: grid; gap: var(--s-4); margin: var(--s-5) 0 0; max-width: 72ch; }
 .def { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--s-5); }
 .def dt { font-weight: 700; }
@@ -200,8 +199,8 @@ table.data td.num, table.data th.num { text-align: right; }
 .pics figure { margin: 0; }
 .pics img { border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); }
 .pics figcaption { font-size: var(--small); color: var(--ink-2); margin-top: var(--s-2); }
-.faq { max-width: 72ch; margin-inline: auto; }
-.faq h2 { text-align: center; }
+.faq { max-width: 72ch; }
+.faq h2 { text-align: left; }
 .faq details { background: var(--surface); border-radius: var(--radius); margin-bottom: var(--s-3); }
 .faq details > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: var(--s-3) var(--s-4); font-weight: 600; list-style: none; gap: var(--s-3); }
 .faq details > summary::-webkit-details-marker { display: none; }
@@ -267,6 +266,11 @@ p a:hover, li a:hover, .legal-foot a:hover { color: var(--ink); }
 
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
 table.data tbody th, table.data thead th { min-width: 11rem; }
+@media (max-width: 700px) {
+  table.data { min-width: 0; }
+  table.data tbody th, table.data thead th { min-width: 0; }
+  table.data th, table.data td { padding: 8px 10px; }
+}
 table.data td { overflow-wrap: anywhere; }
 .contact-grid form { min-width: 0; }
 .contact-aside { min-width: 0; overflow-wrap: anywhere; }
