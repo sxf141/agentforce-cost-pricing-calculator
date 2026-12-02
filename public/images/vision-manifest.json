@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-02T01:22:06.606Z",
+  "assets": {
+    "/images/budget-desk.png": {
+      "path": "/images/budget-desk.png",
+      "width": 1880,
+      "height": 1059,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "White calculator, pastel highlighters, and printed budget sheets with charts on a white desk; large empty space at left.",
+      "subjectTags": [
+        "calculator",
+        "budget",
+        "papers",
+        "charts",
+        "highlighters",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T01:22:06.606Z",
+      "sourceEtag": "ae884cf9606fabddc816e061689db4c5"
+    },
+    "/images/contact-desk.png": {
+      "path": "/images/contact-desk.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Black-and-white photo of two hands typing on a laptop keyboard on a desk, with a bright window and blurred city view in the background.",
+      "subjectTags": [
+        "hands",
+        "typing",
+        "laptop",
+        "keyboard",
+        "desk",
+        "office"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T01:22:06.606Z",
+      "sourceEtag": "8043b9f1665c19776e0696f9a9013409"
+    },
+    "/images/how-estimate-built.png": {
+      "path": "/images/how-estimate-built.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A hand pressing buttons on a green and black calculator on a white desk, with a notebook, pen, and correction tape blurred nearby.",
+      "subjectTags": [
+        "calculator",
+        "hand",
+        "notebook",
+        "desk",
+        "stationery",
+        "close-up"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T01:22:06.606Z",
+      "sourceEtag": "053a4416cf9e607af66bce8ad5916ae1"
+    },
+    "/images/what-moves-number.png": {
+      "path": "/images/what-moves-number.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Three people seated at a wooden table in a bright office reviewing documents beside an open laptop, with windows and shelves behind.",
+      "subjectTags": [
+        "office",
+        "meeting",
+        "colleagues",
+        "laptop",
+        "documents",
+        "teamwork"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T01:22:06.606Z",
+      "sourceEtag": "75f56f9ae0e73b4dd49e421448c5b8c8"
+    },
+    "/images/why-free-desk.png": {
+      "path": "/images/why-free-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A wooden desk with an open laptop, notebook, phone, charger, and wire basket against a plain white wall with ample negative space above.",
+      "subjectTags": [
+        "desk",
+        "laptop",
+        "workspace",
+        "notebook",
+        "minimal",
+        "stationery"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T01:22:06.606Z",
+      "sourceEtag": "49b125c58b05205bd71f8e9a16d7b7c7"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-02T01:22:06.606Z"
+  }
+}

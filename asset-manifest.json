@@ -1,0 +1,27 @@
+{
+  "available": [
+    "/images/budget-desk.png",
+    "/images/contact-desk.png",
+    "/images/how-estimate-built.png",
+    "/images/vision-manifest.json",
+    "/images/what-moves-number.png",
+    "/images/why-free-desk.png",
+    "/images/entities/flex-credits-pack.svg",
+    "/images/entities/action-credits.svg",
+    "/images/entities/voice-action-credits.svg",
+    "/images/entities/conversation.svg",
+    "/images/entities/help-agent-resolution.svg",
+    "/images/entities/user-license.svg",
+    "/images/entities/addon.svg",
+    "/images/entities/industries-addon.svg",
+    "/images/entities/max-edition.svg",
+    "/images/entities/coworker-license.svg",
+    "/images/entities/foundations.svg",
+    "/images/entities/example-order-status.svg",
+    "/images/entities/example-case-management.svg",
+    "/images/entities/example-field-service.svg",
+    "/images/entities/example-onboarding.svg",
+    "/images/entities/example-voice.svg"
+  ],
+  "missing": []
+}

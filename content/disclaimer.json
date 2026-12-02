@@ -1,0 +1,66 @@
+{
+  "title": "Agentforce Cost Pricing Calculator – Independent Disclaimer",
+  "description": "Agentforce Cost Pricing Calculator disclaimer: this independent, unofficial estimator uses Salesforce list prices, not quotes, and is not affiliated with Salesforce.",
+  "h1": "Agentforce Pricing Calculator: Disclaimer",
+  "heroText": "This site is an independent, unofficial estimator. It is not part of Salesforce, Inc. and has not been reviewed, endorsed or sponsored by it. The numbers it returns are estimates built from public list prices, and the sections below set out what that does and does not mean.",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "not-affiliated",
+      "title": "Not affiliated with Salesforce",
+      "body": "The site is run by one independent owner who has no employment or partnership with Salesforce, Inc. Salesforce, Agentforce and their product names are trademarks of Salesforce, Inc. Agentforce is named only to say which product's prices are estimated, and nothing here claims the site is a Salesforce service or speaks for the company."
+    },
+    {
+      "id": "estimates-not-quotes",
+      "title": "Estimates, not quotes",
+      "body": "The calculator is a planning aid. Its results are arithmetic on list prices and cannot tell you what you will be invoiced, because a contract sets that. Negotiated pricing, volume discounts, taxes and credits spent on other usage types or services such as Data 360 are not in the result."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty, and how to report an error",
+      "body": "The site provides its figures as they are, without a guarantee of accuracy or fitness, and no result here is financial or purchasing advice. Confirm any decision with your account executive."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why do these pages use the Agentforce name?",
+      "answer": "Only to say which product's prices are estimated. The site uses no Salesforce logo, colour scheme or page design, and its address contains no Salesforce name."
+    },
+    {
+      "question": "Where do the figures come from?",
+      "answer": "Every rate was read from Salesforce's public pricing page and rate cards on 1 December 2026, and each result shows when its rate was last checked."
+    },
+    {
+      "question": "When is a lower estimate valid?",
+      "answer": "Only under the pricing model and buying option named beside it. A model that looks cheaper for one workload may not be for another."
+    },
+    {
+      "question": "How do I report a rate that looks wrong?",
+      "answer": "Write through the [contact page](/contact/) with the rate, the page where you saw it and the result you expected, so it can be checked against the source. Use of the site is governed by the [terms of use](/terms/), and the [privacy policy](/privacy/) explains what little is stored on your device."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Agentforce Cost Pricing Calculator: Disclaimer",
+    "description": "Agentforce Cost Pricing Calculator is an independent, unofficial estimator. Its figures are Salesforce list prices, not quotes.",
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "Agentforce Cost Pricing Calculator",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Agentforce Cost Pricing Calculator",
+      "url": "https://site.example/"
+    },
+    "mainEntityOfPage": "https://site.example/disclaimer/"
+  }
+}

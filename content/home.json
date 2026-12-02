@@ -1,0 +1,469 @@
+{
+  "title": "Agentforce Pricing Calculator – Free Monthly Cost Estimator",
+  "description": "Free Agentforce pricing calculator: enter expected conversations and actions to get a monthly and yearly cost from current list rates. No sign-up, runs in your browser.",
+  "h1": "Agentforce Cost Pricing Calculator",
+  "heroText": "Salesforce lists its rates and worked examples but gives no calculator, so budgeting for agents means doing the arithmetic by hand. This free estimator turns the conversations and agent actions you expect into a monthly cost and a yearly total, with the rate it used and the date that rate was last checked. No sign-up is needed. It is an independent, unofficial tool, as the Disclaimer page explains.",
+  "ctas": [
+    {
+      "label": "Estimate my monthly cost",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the disclaimer",
+      "href": "/disclaimer/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the estimate is built",
+      "body": "Every estimate is three numbers multiplied together: how many conversations you expect, how many actions each one takes, and the credit price of an action. The calculator shows each part next to the result, so you can check it line by line before it goes into a budget.",
+      "steps": [
+        {
+          "title": "Choose a pricing model",
+          "body": "Start with Flex Credits, where every action spends credits, or with Conversations, where each conversation has one fixed price. Both totals can sit side by side for the same usage."
+        },
+        {
+          "title": "Count actions, not just chats",
+          "body": "An action is one step an agent takes: a lookup, a record update, a knowledge-base answer. Enter the conversations you expect per month and the actions each one needs, since that second number moves the bill most."
+        },
+        {
+          "title": "Read the monthly cost",
+          "body": "Actions per conversation times conversations gives the credits spent. Credits divided by 100,000, times the pack price, is your monthly figure. The yearly total is twelve months at the same volume."
+        },
+        {
+          "title": "Test a second scenario",
+          "body": "Change the volume, the actions per conversation or the model and the total updates at once. Keep one scenario beside another to see what growth does to the bill."
+        }
+      ]
+    },
+    {
+      "id": "pricing-models",
+      "title": "The pricing models",
+      "body": "Agentforce is sold by the action, by the conversation or by the user, and each unit suits a different kind of deployment. Knowing which one your workload fits comes before any number.",
+      "items": [
+        {
+          "title": "Flex Credits",
+          "body": "You buy a pool of credits and each action draws from it. It covers customer-facing agents, employee-facing agents and voice, and credits can be shared across teams and use cases."
+        },
+        {
+          "title": "Conversations",
+          "body": "Each conversation has one flat price, whatever happens inside it. It is built for customer-facing agents and is the model to compare against when a single conversation runs long."
+        },
+        {
+          "title": "Agentforce User License",
+          "body": "A per-user license gives every employee access to an agent, but it still needs Flex Credits for the usage. Add-ons and Max Edition instead bundle unmetered employee use into a per-user price."
+        },
+        {
+          "title": "Help agent resolutions",
+          "body": "The internal help agent is metered pay per resolution: each employee question the agent resolves is one unit. This is the unit to budget when the rollout is an IT or HR help desk."
+        },
+        {
+          "title": "Salesforce Foundations",
+          "body": "A free tier for existing Sales Cloud and Service Cloud customers to build and try agents before buying. It is the starting point, not a production budget."
+        }
+      ]
+    },
+    {
+      "id": "rate-log",
+      "title": "Rates this calculator uses",
+      "body": "Every figure here is a list price read from [Salesforce's Agentforce pricing page](https://www.salesforce.com/agentforce/pricing/) and the [Flex Credits rate card](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-11.30.26.pdf) dated 30 November 2026. They were last checked on 1 December 2026.",
+      "table": {
+        "caption": "List rates in US dollars, checked 1 December 2026",
+        "columns": [
+          "Item",
+          "List rate",
+          "What it covers"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Flex Credits",
+              "$500 per 100,000 credits",
+              "Usable across actions, prompts, translations and voice actions"
+            ],
+            "status": "working",
+            "recordKey": "flex-credits-pack",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Standard agent action",
+              "20 credits ($0.10)",
+              "One action in production, such as a knowledge answer or record update"
+            ],
+            "status": "working",
+            "recordKey": "action-credits",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Voice action",
+              "30 credits ($0.15)",
+              "One action on an Agentforce Voice call"
+            ],
+            "status": "working",
+            "recordKey": "voice-action-credits",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Conversation",
+              "$2 per conversation",
+              "Fixed price for customer-facing agents, all actions included"
+            ],
+            "status": "working",
+            "recordKey": "conversation",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Help agent resolution",
+              "$2 per resolution (US dollars only)",
+              "One employee question resolved by the help agent"
+            ],
+            "status": "working",
+            "recordKey": "help-agent-resolution",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Agentforce User License",
+              "$5 per user per month",
+              "Access for every employee; Flex Credits still required"
+            ],
+            "status": "working",
+            "recordKey": "user-license",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Agentforce add-on",
+              "$150 per user per month",
+              "Unmetered employee agent usage for Sales, Service and Field Service"
+            ],
+            "status": "working",
+            "recordKey": "addon",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Industries add-on",
+              "$175 per user per month",
+              "Unmetered employee usage for Industries Clouds"
+            ],
+            "status": "working",
+            "recordKey": "industries-addon",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Max Edition",
+              "from $550 per user per month, 2.75 million credits per org per year",
+              "Edition that includes the add-on and a yearly credit allowance"
+            ],
+            "status": "working",
+            "recordKey": "max-edition",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Coworker User License",
+              "$50 per user per month",
+              "Standalone Coworker with all searches included"
+            ],
+            "status": "working",
+            "recordKey": "coworker-license",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Salesforce Foundations",
+              "$0",
+              "Free tier to build and try agents"
+            ],
+            "status": "working",
+            "recordKey": "foundations",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Salesforce example: order status",
+              "20 requests a day, 2 actions each: 24,000 credits, $120 a month",
+              "Self-service customer agent"
+            ],
+            "status": "working",
+            "recordKey": "example-order-status",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Salesforce example: case management",
+              "100 users, 3 cases a day, 3 actions each: 360,000 credits, $1,800 a month",
+              "Employee agent inside Salesforce"
+            ],
+            "status": "working",
+            "recordKey": "example-case-management",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Salesforce example: appointment scheduling",
+              "10 technicians, 3 appointments a day, 5 actions each: 60,000 credits, $300 a month",
+              "Field service and operations"
+            ],
+            "status": "working",
+            "recordKey": "example-field-service",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Salesforce example: new-hire onboarding",
+              "20 new employees, 5 questions each: 2,000 credits, $10 a month",
+              "Internal IT support"
+            ],
+            "status": "working",
+            "recordKey": "example-onboarding",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Salesforce example: voice reservations",
+              "300 calls a month, 4 voice actions each: 36,000 credits, $180 a month",
+              "Agentforce Voice customer service"
+            ],
+            "status": "working",
+            "recordKey": "example-voice",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-01"
+      }
+    },
+    {
+      "id": "buying-models",
+      "title": "How you can pay for it",
+      "body": "Credits and conversations are bought under one of three buying models, and the model changes when money leaves your budget rather than the rate itself.",
+      "items": [
+        {
+          "title": "PayGo",
+          "body": "No upfront commitment. You pay for what you used, billed monthly in arrears, so the cost follows the month's activity."
+        },
+        {
+          "title": "Pre-Purchase",
+          "body": "You buy a set amount of usage for the whole contract term and pay upfront. Salesforce says this saves the most, and usage draws down from the balance."
+        },
+        {
+          "title": "Pre-Commit",
+          "body": "You promise a baseline of usage without paying anything upfront and are invoiced for that baseline each month. Usage below the commitment is trued up at term end."
+        }
+      ]
+    },
+    {
+      "id": "what-moves-the-number",
+      "title": "What moves the number",
+      "body": "Two workloads with the same conversation count can cost very differently. These are the inputs and omissions to keep in view when you read a cost estimate.",
+      "items": [
+        {
+          "title": "Actions per conversation",
+          "body": "A conversation that takes fewer than 20 standard actions is cheaper on Flex Credits; past that the flat conversation price wins. Voice actions cost more credits, so the point arrives earlier."
+        },
+        {
+          "title": "Heavy daily use by employees",
+          "body": "When most of a team will lean on an agent every day, a per-user add-on can cost less than paying credits for each action. Compare both against your expected headcount."
+        },
+        {
+          "title": "Usage types beyond actions",
+          "body": "Prompts, translations and other usage types draw credits at their own multipliers, set out in the rate card. An estimate built on standard actions is a floor."
+        },
+        {
+          "title": "Other services on the bill",
+          "body": "Salesforce's own examples exclude Data 360 credits and other consumption services. So does this calculator."
+        },
+        {
+          "title": "Your contracted rate",
+          "body": "Negotiated contract pricing, volume discounts and currency conversion are not list prices. Compare the estimate with what your account executive quotes."
+        }
+      ]
+    },
+    {
+      "id": "why-it-is-free",
+      "title": "Free, with no account",
+      "body": "Each estimate is plain arithmetic done in your browser, so the site has nothing to meter and no reason to ask for a card. The [privacy policy](/privacy/) describes the little the site does store.",
+      "items": [
+        {
+          "title": "No usage limit",
+          "body": "Run as many scenarios as you like. Nothing is counted against you, because nothing is served from a paid backend."
+        },
+        {
+          "title": "Scenarios stay with you",
+          "body": "A scenario you keep is held in this browser's local storage on your device. It is not sent to the site's owner and disappears when you clear it."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Estimate your monthly cost",
+      "body": "Type the usage you expect into the calculator on this page and read your figure in seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How often are the rates checked?",
+      "answer": "The rates are compared with Salesforce's pricing page and rate cards at least every 30 days, and the date of the last check is shown beside every result. Salesforce changes its pricing several times a year. If a figure on your contract differs from the one shown here, tell the site through the [contact page](/contact/) with the rate and where you saw it."
+    },
+    {
+      "question": "Does the calculator connect to my Salesforce org?",
+      "answer": "No. It never asks for a login, an API key or a bill. It works only from the numbers you type and calculates on your own device, so your org's data, usage history and contract never leave it."
+    },
+    {
+      "question": "Can I use Flex Credits and Conversations in the same org?",
+      "answer": "No. Salesforce states that Flex Credits and Conversations are not supported in the same org, so you choose one for the whole organization. An existing Conversations purchase can be swapped for Flex Credits, but all of the conversation items must be exchanged together. Ask your account executive about the process."
+    },
+    {
+      "question": "What happens to Flex Credits I do not use?",
+      "answer": "Unused credits do not roll over into the next subscription term. That is the risk of buying a year of usage upfront. Credits can also be bought without a commitment, while conversation pricing cannot. Alerts in Salesforce's Digital Wallet help you pace usage before the term ends."
+    },
+    {
+      "question": "What if I go over the credits I bought?",
+      "answer": "There is no overage penalty. Usage beyond your entitlement is charged at your contracted rate and appears on the next monthly invoice. Set an alert before you pass a threshold, and use the calculator's second scenario to see what a heavier month would cost."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Agentforce Pricing Calculator",
+        "url": "https://site.example/",
+        "description": "Free Agentforce pricing calculator: enter expected conversations and actions to get a monthly and yearly cost from current list rates.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Agentforce Cost Pricing Calculator",
+        "url": "https://site.example/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any web browser",
+        "inLanguage": "en",
+        "description": "A free estimator that turns expected Agentforce conversations and actions into a monthly and yearly cost at current list rates.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How often are the rates checked?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The rates are compared with Salesforce's pricing page and rate cards at least every 30 days, and the date of the last check is shown beside every result."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the calculator connect to my Salesforce org?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It never asks for a login, an API key or a bill, and calculates only from the numbers you type on your own device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use Flex Credits and Conversations in the same org?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Salesforce states that Flex Credits and Conversations are not supported in the same org, so you choose one for the whole organization."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to Flex Credits I do not use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unused credits do not roll over into the next subscription term. Flex Credits are available under the PayGo and Pre-Commit buying models."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I go over the credits I bought?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no overage penalty. Usage beyond your entitlement is charged at your contracted rate and billed monthly in arrears."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
