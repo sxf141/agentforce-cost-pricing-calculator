@@ -1,0 +1,65 @@
+{
+  "title": "Terms of Use | Agentforce Cost Pricing Calculator",
+  "description": "Terms of use for Agentforce Cost Pricing Calculator: free estimates from Salesforce's published prices, no warranty, no affiliation with Salesforce.",
+  "h1": "Terms of Use",
+  "heroText": "By using Agentforce Cost Pricing Calculator you agree to these terms. The site is free and gives cost estimates to plan a budget; the price you actually pay is set by your contract with Salesforce.",
+  "ctas": [
+    {
+      "label": "Estimate my monthly cost",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "estimates",
+      "title": "What the estimates are",
+      "body": "Each result is arithmetic on prices Salesforce has published for its buying models, such as Flex Credits, paying per conversation and user licenses. It is a planning aid, not a quote, an offer or a promise of what you will be invoiced.",
+      "items": [
+        {
+          "title": "Discounts are unknown to the tool",
+          "body": "Negotiated rates, promotions and bundled deals depend on your agreement and are not reflected."
+        },
+        {
+          "title": "Allowances lower the total",
+          "body": "A free allowance, for example the one that comes with Salesforce Foundations, is treated the way the calculator describes beside the result."
+        }
+      ]
+    },
+    {
+      "id": "rate-cards",
+      "title": "Prices change",
+      "body": "Salesforce can change its rate card and plans at any time. The calculator follows the published figures with the date shown in its rate log on the [home page](/), and an outdated figure is not a basis for a purchasing decision."
+    },
+    {
+      "id": "independence",
+      "title": "Independence and trademarks",
+      "body": "This site is run independently and is not affiliated with, endorsed or sponsored by Salesforce, Inc. Salesforce, Agentforce and Salesforce Foundations are trademarks of Salesforce, Inc., used only to describe what the estimates refer to. Details are in the [disclaimer](/disclaimer/)."
+    },
+    {
+      "id": "warranty",
+      "title": "No warranty",
+      "body": "The tool is provided free of charge and as is, without any warranty of accuracy or fitness for a particular purpose. The owner is not liable for budgeting, purchasing or other decisions made on the basis of an estimate; confirm the final figures with your account executive before you commit spend."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "The tool and these terms may be updated from time to time, and the version published on this page is the one that applies. How messages are handled is described in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "author": {
+      "@type": "Organization",
+      "name": "Agentforce Cost Pricing Calculator",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Agentforce Cost Pricing Calculator",
+      "url": "https://site.example/"
+    }
+  }
+}

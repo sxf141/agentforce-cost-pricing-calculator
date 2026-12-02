@@ -1,0 +1,1563 @@
+{
+  "title": "Agentforce Cost Pricing Calculator – Free Monthly Cost Estimator",
+  "description": "Estimate Agentforce monthly and yearly cost by usage: Flex Credits, per conversation, per resolution and per-user pricing compared side by side. Free, no sign-up.",
+  "brandName": "Agentforce Cost Pricing Calculator",
+  "domain": "agentforce-cost-pricing-calculator.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Agentforce Pricing Calculator – Free Monthly Cost Estimator",
+    "description": "Free Agentforce pricing calculator: enter expected conversations and actions to get a monthly and yearly cost from current list rates. No sign-up, runs in your browser.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Calculator",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "32f9247a36d16fa4eb41185214191c6af0f24a5000ea69e46c523a8a5a380e79",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:3890ca051db20333f572f19ad41cf39317dbd0481625646910b562f0f907f5b6",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/disclaimer/",
+    "contentKey": "disclaimer",
+    "title": "Agentforce Cost Pricing Calculator – Independent Disclaimer",
+    "description": "Agentforce Cost Pricing Calculator disclaimer: this independent, unofficial estimator uses Salesforce list prices, not quotes, and is not affiliated with Salesforce.",
+    "index": true,
+    "canonical": "/disclaimer/",
+    "navLabel": "Disclaimer",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/disclaimer/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "662ecdf8c74d3e2258514c96195c3338e4d0c330fe428e13e499ec810b2fbfb6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:51a0fbe616380aea5161a1606dff885670cf9d6168bd0a028b0afad012eb7843",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Agentforce Cost Pricing Calculator",
+    "description": "Contact the owner of Agentforce Cost Pricing Calculator about a wrong cost estimate, a rate card line to add or a missing feature.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f87dc54afa5c8474feca9926644c22e4e277a76dcc05ac24a496fd45e0629f69",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:0624ec3d6564cdd729c76f9bfb581f5a608a42edc8e066d39bf7b1087f020b37",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy | Agentforce Cost Pricing Calculator",
+    "description": "How Agentforce Cost Pricing Calculator handles your data: cost estimates are worked out in your browser, and only what you type into the contact form is stored.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "4a41d31cbf3269d515bceeeaecd03f129c91aef37a5042fcfe026d5839dc99bf",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:3e9ca45b88202b74e8e1b0d98bde1660b33de07240e2a27a5bb03edaf886174b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use | Agentforce Cost Pricing Calculator",
+    "description": "Terms of use for Agentforce Cost Pricing Calculator: free estimates from Salesforce's published prices, no warranty, no affiliation with Salesforce.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2e5b90852a63c75ed7bd2e20ac107e528ffd8ea492987c036f86852f6acf7933",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:255093beb2f1e722d3ce26487369f262f3b2843bde7bef88298eb292ecbd5303",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  }
+],
+  "nav": [
+  {
+    "label": "Calculator",
+    "href": "/"
+  },
+  {
+    "label": "Disclaimer",
+    "href": "/disclaimer/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#eef3f1",
+  "surface": "#ffffff",
+  "text": "#14201e",
+  "accent": "#0d4f47",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One 1200px container; the first screen is a teal band with w",
+  "navigationModel": "Three header links grouped at the right; legal pages only in",
+  "heroComposition": "Deep teal band from the header down about 70% of the first s",
+  "radiusFamily": "One 10px family; inner wells 6px",
+  "buttonGeometry": "Rectangular with the 10px radius, 48px tall, one solid teal",
+  "surfaceTreatment": "White cards one tone step above the mint ground; no shadows",
+  "backgroundTexture": "None",
+  "dataDisplay": "Tabular Public Sans figures; the result as a multiplication",
+  "iconLanguage": "2px teal line icons only where a control needs one",
+  "sectionSequence": [
+    "opening-with-the-tool",
+    "how-it-works",
+    "pricing-models",
+    "rate-log",
+    "buying-models",
+    "what-moves-the-number",
+    "why-it-is-free",
+    "closing",
+    "faq"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the result figure counts up about 300ms",
+    "the changed line flashes once",
+    "the recommendation line cross-fades when the cheaper model c"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 400,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#eef3f1",
+    "surface": "#ffffff",
+    "text": "#14201e",
+    "accent": "#0d4f47",
+    "secondary": "#8a5800",
+    "gradient": {
+      "angle": 195,
+      "from": "#d3dfdd",
+      "to": "#abc2be"
+    },
+    "font": "'Public Sans', system-ui, sans-serif",
+    "headingFont": "'Young Serif', Georgia, serif"
+  },
+  "variantDefaults": {
+    "hero": "One serif headline, one lede, no eyebrow, no badge row",
+    "tool": "One white 10px card: inputs left, the multiplication sentenc",
+    "cards": "Titled list cards, no icons",
+    "faq": "Definition list, question in serif at 20px"
+  },
+  "aestheticDirection": "the arithmetic field: a deep teal ground, a white tool card,",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.3
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.4,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Three numbers, and the bill is yours.",
+    "lede": "Turn the conversations and actions you expect into a monthly cost, the rate behind it and the cheaper way to pay."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "variant": "teal field behind, card straddles the field edge",
+        "children": [
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "hero",
+                "source": "opening",
+                "emphasis": "lead"
+              },
+              {
+                "type": "media",
+                "label": "budget-desk"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "white card, inputs left, multiplication sentence and figure",
+                "capability": "agentforce-cost-estimator",
+                "motion": "figure counts up about 300ms, changed line flashes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "source": "how-it-works",
+                "collapse": "stack"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "label": "how-estimate-built"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "titled list cards without icons",
+                "source": "pricing-models",
+                "collapse": "stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "table",
+                "variant": "teal header row, tabular figures",
+                "source": "rate-log",
+                "mobilePresentation": "cards"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "three titled cards",
+                "source": "buying-models",
+                "collapse": "stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-moves-the-number",
+                "collapse": "stack"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "media",
+                "label": "what-moves-number"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "prose",
+                "source": "why-it-is-free",
+                "collapse": "stack"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "media",
+                "label": "why-free"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "hero",
+                "source": "closing",
+                "emphasis": "lead"
+              },
+              {
+                "type": "actions",
+                "label": "Estimate my monthly cost, back to the calculator"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "faq",
+                "variant": "definition list, question in serif",
+                "source": "faq",
+                "collapse": "stack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "wrong-result",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "label": "contact-desk"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "other-messages"
+                },
+                {
+                  "type": "prose",
+                  "source": "cannot-help",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "closing",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "form",
+                  "variant": "site contact form with a status line",
+                  "capability": "contact-message-tidy",
+                  "children": [
+                    {
+                      "type": "input",
+                      "label": "Message",
+                      "name": "message",
+                      "placeholder": "Which number looks wrong, and where did you see the rate?",
+                      "required": true,
+                      "inputType": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/disclaimer/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "not-affiliated",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "estimates-not-quotes"
+                },
+                {
+                  "type": "prose",
+                  "source": "no-warranty"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "calculator",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "contact-form"
+                },
+                {
+                  "type": "prose",
+                  "source": "your-rights"
+                },
+                {
+                  "type": "prose",
+                  "source": "more"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "estimates",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "rate-cards"
+                },
+                {
+                  "type": "prose",
+                  "source": "independence"
+                },
+                {
+                  "type": "prose",
+                  "source": "warranty"
+                },
+                {
+                  "type": "prose",
+                  "source": "changes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "variant": "teal field behind, card straddles the field edge",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "opening",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "media",
+                  "label": "budget-desk"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "white card, inputs left, multiplication sentence and figure",
+                  "capability": "agentforce-cost-estimator",
+                  "motion": "figure counts up about 300ms, changed line flashes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "how-it-works",
+                  "collapse": "stack"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "label": "how-estimate-built"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "titled list cards without icons",
+                  "source": "pricing-models",
+                  "collapse": "stack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "teal header row, tabular figures",
+                  "source": "rate-log",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "three titled cards",
+                  "source": "buying-models",
+                  "collapse": "stack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-moves-the-number",
+                  "collapse": "stack"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "media",
+                  "label": "what-moves-number"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "why-it-is-free",
+                  "collapse": "stack"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "media",
+                  "label": "why-free"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "closing",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "actions",
+                  "label": "Estimate my monthly cost, back to the calculator"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "faq",
+                  "variant": "definition list, question in serif",
+                  "source": "faq",
+                  "collapse": "stack"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message-tidy",
+    "title": "Contact message",
+    "summary": "Tidies the message before the site's contact form sends it",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Only what is typed into the form is stored",
+    "inputs": [
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Message",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Message to send"
+      }
+    ],
+    "states": {
+      "idle": "Empty form with the reply promise beside it",
+      "working": "Send button shows Sending",
+      "success": "Status line says the message was sent",
+      "error": "The empty message field gets an inline line",
+      "empty": "Nothing typed yet"
+    },
+    "validation": [
+      {
+        "id": "message",
+        "rule": "required",
+        "message": "Tell us what is wrong in a sentence or two."
+      }
+    ],
+    "limits": {
+      "notes": "No file upload"
+    },
+    "telemetry": [
+      "contact-sent"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "agentforce-cost-estimator",
+    "title": "Agentforce cost estimator",
+    "jtbd": "From conversations a month, standard actions per conversation (20 credits each) and voice actions per conversation (30 credits each), billable credits = conversations × (actions × 20 + voice × 30) × (1 + buffer%) − included credits, never b",
+    "inputs": [
+      {
+        "id": "conversations-per-month",
+        "kind": "number",
+        "label": "Conversations a month",
+        "placeholder": "1,000",
+        "required": true
+      },
+      {
+        "id": "actions-per-conversation",
+        "kind": "number",
+        "label": "Actions per conversation",
+        "placeholder": "5",
+        "required": true
+      },
+      {
+        "id": "voice-actions-per-conversation",
+        "kind": "number",
+        "label": "Voice actions per conversation",
+        "placeholder": "0"
+      },
+      {
+        "id": "employee-users",
+        "kind": "number",
+        "label": "Employee users",
+        "placeholder": "0"
+      },
+      {
+        "id": "included-credits-per-month",
+        "kind": "number",
+        "label": "Credits already included a month",
+        "placeholder": "0"
+      },
+      {
+        "id": "safety-buffer-pct",
+        "kind": "number",
+        "label": "Safety buffer %",
+        "placeholder": "0"
+      },
+      {
+        "id": "discount-pct",
+        "kind": "number",
+        "label": "Discount %",
+        "placeholder": "0"
+      },
+      {
+        "id": "contracted-pack-rate",
+        "kind": "number",
+        "label": "Your rate per 100,000 credits (USD)",
+        "placeholder": "500"
+      }
+    ],
+    "output": {
+      "label": "Monthly cost with its arithmetic line",
+      "description": "Multiplication sentence, monthly figure, credits a month, yearly total, four-model comparison with the cheapest checked, recommendation line, share and export actions"
+    },
+    "acceptance": [
+      {
+        "id": "order-status",
+        "given": {
+          "conversations-per-month": "600",
+          "actions-per-conversation": "2"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "$120"
+          },
+          {
+            "kind": "contains",
+            "value": "24,000"
+          },
+          {
+            "kind": "contains",
+            "value": "$1,440"
+          },
+          {
+            "kind": "contains",
+            "value": "Cheaper at this volume: Flex Credits"
+          }
+        ]
+      },
+      {
+        "id": "twenty-five-thousand",
+        "given": {
+          "conversations-per-month": "25000",
+          "actions-per-conversation": "5"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "$12,500"
+          },
+          {
+            "kind": "contains",
+            "value": "2,500,000"
+          },
+          {
+            "kind": "contains",
+            "value": "$150,000"
+          }
+        ]
+      },
+      {
+        "id": "voice-reservations",
+        "given": {
+          "conversations-per-month": "300",
+          "actions-per-conversation": "0",
+          "voice-actions-per-conversation": "4"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "36,000"
+          },
+          {
+            "kind": "contains",
+            "value": "$180"
+          }
+        ]
+      },
+      {
+        "id": "flat-price-wins",
+        "given": {
+          "conversations-per-month": "1000",
+          "actions-per-conversation": "30",
+          "employee-users": "200"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "$3,000"
+          },
+          {
+            "kind": "contains",
+            "value": "Cheaper at this volume: Conversations"
+          },
+          {
+            "kind": "contains",
+            "value": "$30,000"
+          }
+        ]
+      },
+      {
+        "id": "not-a-number",
+        "given": {
+          "conversations-per-month": "1000",
+          "actions-per-conversation": "abc"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Not a number. Type digits like 5,000 or 1.5M."
+          },
+          {
+            "kind": "contains",
+            "value": "Out of date"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Everything is arithmetic on the visitor's device; nothing is uploaded and no account exists"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["formula"],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "426c384b4ba5ea21b36a12327313c23fdd0aa0f444ee86b44fe1ccdd1bdaaa2c",
+  "assetPlan": [
+  {
+    "path": "/images/budget-desk.png",
+    "subject": "A person at a desk checking a budget on a laptop with a calculator",
+    "purpose": "",
+    "alt": "A person at a desk checking figures on a laptop beside a calculator",
+    "source": "https://images.pexels.com/photos/7054399/pexels-photo-7054399.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/monthly-budget-planning-7054399/",
+    "license": "pexels-license",
+    "attribution": "Kindel Media via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set small under the lede on the teal field, 16:10, 10px radius, a white 2px inner edge so it belongs to the card family"
+  },
+  {
+    "path": "/images/how-estimate-built.png",
+    "subject": "A hand pressing a calculator next to a printed sheet of figures",
+    "purpose": "",
+    "alt": "A hand on a calculator beside a sheet of figures",
+    "source": "https://images.pexels.com/photos/6958540/pexels-photo-6958540.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-person-using-a-calculator-6958540/",
+    "license": "pexels-license",
+    "attribution": "kaboompics via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Paired right of the four steps, 4:3, 10px radius, flush with the step column's top",
+    "caption": "The arithmetic the calculator does line by line."
+  },
+  {
+    "path": "/images/what-moves-number.png",
+    "subject": "Two colleagues looking at figures on a laptop in an office",
+    "purpose": "",
+    "alt": "Two colleagues reviewing figures on a laptop",
+    "source": "https://images.pexels.com/photos/12903101/pexels-photo-12903101.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/employees-sitting-at-table-in-office-discussing-12903101/",
+    "license": "pexels-license",
+    "attribution": "Mizuno K via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "what-moves-the-number",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Right column beside the list, 4:3, 10px radius",
+    "caption": "The actions-per-conversation number is the one to agree on first."
+  },
+  {
+    "path": "/images/why-free-desk.png",
+    "subject": "A tidy desk with a laptop and notebook in daylight",
+    "purpose": "",
+    "alt": "A tidy desk with a laptop and a notebook",
+    "source": "https://images.pexels.com/photos/10567169/pexels-photo-10567169.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/desk-with-laptop-and-office-supplies-10567169/",
+    "license": "pexels-license",
+    "attribution": "Ron Lach via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "why-it-is-free",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Right column, 16:10, 10px radius"
+  },
+  {
+    "path": "/images/contact-desk.png",
+    "subject": "Hands typing on a laptop at a desk",
+    "purpose": "",
+    "alt": "Hands typing on a laptop",
+    "source": "https://images.pexels.com/photos/1181644/pexels-photo-1181644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/grayscale-photography-of-a-woman-working-in-front-of-laptop-1181644/",
+    "license": "pexels-license",
+    "attribution": "Christina Morillo via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/contact/",
+    "sectionId": "closing",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Left of the form block, 4:3, 10px radius"
+  },
+  {
+    "path": "/images/entities/flex-credits-pack.svg",
+    "subject": "Flex Credits",
+    "purpose": "",
+    "alt": "Flex Credits",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "flex-credits-pack",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/action-credits.svg",
+    "subject": "Standard agent action",
+    "purpose": "",
+    "alt": "Standard agent action",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "action-credits",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/voice-action-credits.svg",
+    "subject": "Voice action",
+    "purpose": "",
+    "alt": "Voice action",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "voice-action-credits",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/conversation.svg",
+    "subject": "Conversation",
+    "purpose": "",
+    "alt": "Conversation",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "conversation",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/help-agent-resolution.svg",
+    "subject": "Help agent resolution",
+    "purpose": "",
+    "alt": "Help agent resolution",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "help-agent-resolution",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/user-license.svg",
+    "subject": "Agentforce User License",
+    "purpose": "",
+    "alt": "Agentforce User License",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "user-license",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/addon.svg",
+    "subject": "Agentforce add-on",
+    "purpose": "",
+    "alt": "Agentforce add-on",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "addon",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/industries-addon.svg",
+    "subject": "Industries add-on",
+    "purpose": "",
+    "alt": "Industries add-on",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "industries-addon",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/max-edition.svg",
+    "subject": "Max Edition",
+    "purpose": "",
+    "alt": "Max Edition",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "max-edition",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/coworker-license.svg",
+    "subject": "Coworker User License",
+    "purpose": "",
+    "alt": "Coworker User License",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "coworker-license",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/foundations.svg",
+    "subject": "Salesforce Foundations",
+    "purpose": "",
+    "alt": "Salesforce Foundations",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "foundations",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/example-order-status.svg",
+    "subject": "Salesforce example: order status",
+    "purpose": "",
+    "alt": "Salesforce example: order status",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "example-order-status",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/example-case-management.svg",
+    "subject": "Salesforce example: case management",
+    "purpose": "",
+    "alt": "Salesforce example: case management",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "example-case-management",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/example-field-service.svg",
+    "subject": "Salesforce example: appointment scheduling",
+    "purpose": "",
+    "alt": "Salesforce example: appointment scheduling",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "example-field-service",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/example-onboarding.svg",
+    "subject": "Salesforce example: new-hire onboarding",
+    "purpose": "",
+    "alt": "Salesforce example: new-hire onboarding",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "example-onboarding",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/example-voice.svg",
+    "subject": "Salesforce example: voice reservations",
+    "purpose": "",
+    "alt": "Salesforce example: voice reservations",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "example-voice",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#EEF3F1;--surface:#FFFFFF;--text:#14201E;--accent:#0D4F47;--secondary:#8A5800;--on-accent:#FFFFFF;--line:#C9D6D2;--radius:10px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--container:1200px;--font-body:'Public Sans',system-ui,sans-serif;--font-display:'Young Serif',Georgia,serif}\nhtml{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.55}\nbody{margin:0;font-variant-numeric:tabular-nums}\n.container{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\nh1,h2,h3,.lead{text-wrap:balance}p,li,figcaption,dd{text-wrap:pretty}\nh1,h2{font-family:var(--font-display);font-weight:400;letter-spacing:-0.01em;line-height:1.1;margin:0 0 var(--space-3)}\nh1{font-size:clamp(38px,4.6vw,60px)}h2{font-size:clamp(28px,3vw,40px)}h3{font-size:20px;line-height:1.25;margin:0 0 var(--space-1)}\n.lead{font-size:20px;line-height:1.5;max-width:880px}p{margin:0 0 var(--space-4)}p,li,dd{max-width:72ch}a{color:var(--accent)}\n.field{display:grid;gap:var(--space-1)}\ninput,select,textarea{appearance:none;font:inherit;color:var(--text);background:#fff;border:2px solid var(--accent);border-radius:var(--radius);min-height:48px;padding:10px 14px;width:100%;max-width:100%}\ninput:hover,select:hover,textarea:hover{border-color:#0A3F38;background:#F7FAF9}\ninput:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.field-band :focus-visible{outline-color:#fff}\n.field.invalid input{border-color:#A3231B;background:#FFF4F3}.field .error{color:#A3231B;display:flex;gap:6px;font-size:15px}\n.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:var(--radius);border:2px solid var(--accent);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;transition:background-color .15s ease,color .15s ease,border-color .15s ease}\n.btn-primary{background:var(--accent);color:var(--on-accent)}.btn-primary:hover{background:#0A3F38;border-color:#0A3F38}.btn-primary:active{background:#072E29;transform:translateY(1px)}\n.btn-primary[aria-disabled=\"true\"],.btn-primary:disabled{background:#9DB8B3;border-color:#9DB8B3;color:#F3F7F6;cursor:not-allowed}\n.btn-secondary{background:transparent;color:var(--accent)}.btn-secondary:hover{background:#DFEAE7}.btn-secondary:active{background:#C9DAD6}.btn-secondary:disabled{border-color:#9DB8B3;color:#9DB8B3}\n.btn-link{background:none;border:0;padding:6px 0;min-height:24px;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit}.btn-link:hover{text-decoration-thickness:2px;color:#072E29}\n.field-band{background:var(--accent);color:var(--on-accent)}.field-band a{color:#fff}.card{background:var(--surface);border-radius:var(--radius);padding:var(--space-5)}\ninput[type=range]{appearance:none;border:0;background:transparent;padding:0;min-height:44px}\ninput[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--line);border-radius:3px}\ninput[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid #fff;margin-top:-9px;box-shadow:0 0 0 2px var(--accent)}\ninput[type=range]:hover::-webkit-slider-thumb{width:28px;height:28px;margin-top:-11px}\nselect{background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}\ntable{width:100%;border-collapse:collapse}th{text-align:left;background:var(--accent);color:#fff;padding:12px}td{padding:12px;border-bottom:1px solid var(--line)}\n.flash{animation:flash .6s ease-out}@keyframes flash{0%{background:#D7EEE9}100%{background:transparent}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n@media (max-width:900px){h1{font-size:clamp(32px,8.6vw,44px)}body{font-size:16px}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "contact-message-tidy",
+    "agentforce-cost-estimator"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Young+Serif:wght@400;700&display=swap"],
+  "ogImage": "/images/budget-desk.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Calculator",
+        "href": "/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Disclaimer",
+        "href": "/disclaimer/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      }
+    ]
+  }
+],
+  "footerNote": "An independent site, not affiliated with Salesforce. Every figure is an estimate from Salesforce's published list prices on the date shown, not a quote."
+}

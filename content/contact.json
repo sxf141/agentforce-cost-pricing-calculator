@@ -1,0 +1,96 @@
+{
+  "title": "Contact Agentforce Cost Pricing Calculator",
+  "description": "Contact the owner of Agentforce Cost Pricing Calculator about a wrong cost estimate, a rate card line to add or a missing feature.",
+  "h1": "Contact",
+  "heroText": "Use the form on this page to reach the independent owner of Agentforce Cost Pricing Calculator. Your message is kept in the site's own storage until the owner reads and answers it, and it is never used for marketing.",
+  "ctas": [
+    {
+      "label": "Go back to the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "wrong-result",
+      "title": "A result that looks wrong",
+      "body": "If a cost estimate does not match what you expected, send the numbers you typed in so it can be recalculated the same way.",
+      "items": [
+        {
+          "title": "Your inputs",
+          "body": "The plan you picked, how many users or conversations you entered, and any add-on you switched on."
+        },
+        {
+          "title": "What you expected",
+          "body": "The monthly figure you had in mind and where it came from, for example a line of the official rate card or a quote from your account executive."
+        },
+        {
+          "title": "The result you got",
+          "body": "The figure the calculator showed, copied exactly as it appeared on your screen."
+        }
+      ]
+    },
+    {
+      "id": "other-messages",
+      "title": "Other things worth writing",
+      "body": "Suggestions and corrections are read with the same care as error reports.",
+      "items": [
+        {
+          "title": "A missing price",
+          "body": "Name the line to add: a per conversation rate, an Agentforce user license, or an allowance that comes with Salesforce Foundations."
+        },
+        {
+          "title": "A missing buying model",
+          "body": "Say which buying models the calculator should compare next and which buyers it matters for."
+        },
+        {
+          "title": "A change you spotted",
+          "body": "If a rate card was updated and the calculator still shows the old figure, include the new one and where you saw it."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Ask here about anything you sent through this form; what is stored is described in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Some requests belong with Salesforce or your company's own administrator.",
+      "items": [
+        {
+          "title": "Your Salesforce contract",
+          "body": "Invoices, renewals, discounts and formal quotes are handled by your account executive."
+        },
+        {
+          "title": "Your org or agents",
+          "body": "Problems signing in to Salesforce Foundations or setting up an agent go to your Salesforce administrator or Salesforce support."
+        },
+        {
+          "title": "Implementation work",
+          "body": "This site is a calculator, not a consultancy, and it does not sell or configure Salesforce products."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Back to the numbers",
+      "body": "While your message is on its way, you can run a fresh estimate."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact",
+    "author": {
+      "@type": "Organization",
+      "name": "Agentforce Cost Pricing Calculator",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Agentforce Cost Pricing Calculator",
+      "url": "https://site.example/"
+    }
+  }
+}

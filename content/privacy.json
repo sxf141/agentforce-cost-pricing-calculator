@@ -1,0 +1,64 @@
+{
+  "title": "Privacy Policy | Agentforce Cost Pricing Calculator",
+  "description": "How Agentforce Cost Pricing Calculator handles your data: cost estimates are worked out in your browser, and only what you type into the contact form is stored.",
+  "h1": "Privacy Policy",
+  "heroText": "Agentforce Cost Pricing Calculator is a free tool with no account, and it collects as little as possible. This page says what stays on your device, what the contact form keeps and how to have it removed.",
+  "ctas": [
+    {
+      "label": "Ask about your data",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "calculator",
+      "title": "The calculator",
+      "body": "Every cost estimate is worked out in your browser. The users, conversations and plans you enter never leave your device, so there is nothing to store on the site's side."
+    },
+    {
+      "id": "contact-form",
+      "title": "The contact form",
+      "body": "The form on the [contact page](/contact/) is the only place where this site keeps something you type.",
+      "items": [
+        {
+          "title": "Stored content",
+          "body": "The text of your message and whatever you choose to put in it, such as a name or an email address to answer."
+        },
+        {
+          "title": "Purpose",
+          "body": "So the owner can read the message and reply to it. It is not added to a mailing list or shared with third parties."
+        },
+        {
+          "title": "Retention",
+          "body": "Messages are kept for as long as they are needed to deal with the request and are then deleted."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices",
+      "body": "You can ask at any time what this site holds about you, have it corrected or have it deleted. Write through the contact page to do so."
+    },
+    {
+      "id": "more",
+      "title": "Where to read more",
+      "body": "The [disclaimer](/disclaimer/) explains the independence of this site, and the [terms of use](/terms/) set the conditions for using it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Agentforce Cost Pricing Calculator",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Agentforce Cost Pricing Calculator",
+      "url": "https://site.example/"
+    }
+  }
+}

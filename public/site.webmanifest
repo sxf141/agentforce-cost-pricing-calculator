@@ -1,0 +1,16 @@
+{
+  "name": "Agentforce Cost Pricing Calculator",
+  "short_name": "Agentforce Cost Pricing ",
+  "description": "Estimate Agentforce monthly and yearly cost by usage: Flex Credits, per conversation, per resolution and per-user pricing compared side by side. Free, no sign-up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eef3f1",
+  "theme_color": "#eef3f1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
