@@ -110,10 +110,20 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+import { handleContact } from "./backend/contact.mjs";
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (url.pathname === "/api/_site/contact") {
+      const res = await handleContact(request, env, ctx);
+      const h = new Headers(res.headers);
+      h.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      h.set("X-Content-Type-Options", "nosniff");
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

@@ -1,7 +1,7 @@
 {
   "title": "Agentforce Pricing Calculator – Free Monthly Cost Estimator",
   "description": "Free Agentforce pricing calculator: enter expected conversations and actions to get a monthly and yearly cost from current list rates. No sign-up, runs in your browser.",
-  "h1": "Agentforce Pricing Calculator",
+  "h1": "Agentforce Cost Pricing Calculator",
   "heroText": "Salesforce lists its rates and worked examples but gives no calculator, so budgeting for agents means doing the arithmetic by hand. This free estimator turns the conversations and agent actions you expect into a monthly cost and a yearly total, with the rate it used and the date that rate was last checked. No sign-up is needed. It is an independent, unofficial tool, as the Disclaimer page explains.",
   "ctas": [
     {

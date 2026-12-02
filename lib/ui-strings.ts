@@ -1,54 +1,263 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+import React, { type ReactNode } from "react";
+import type { PageContent } from "./content";
+import type { SiteLocale } from "./site-config";
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+// Every word the site's own code writes for a visitor, by key. A client
+// component receives these through uiStringsFor(language) as props and never
+// imports lib/site-config.
+export type UiStrings = {
+  skipToContent: string;
+  toolLabel: string;
+  "conversations-per-monthSlider": string;
+  "actions-per-conversationSlider": string;
+  "conversations-per-monthSliderValue": string;
+  "actions-per-conversationSliderValue": string;
+  clampedTo: string;
+  "included-credits-per-month": string;
+"contracted-pack-rate": string;
+  contractRateNote: string;
+  safetyBuffer: string;
+  cheapestAria: string;
+  unitCost: string;
+  checked: string;
+  creditsLine: string;
+  downloadCsv: string;
+  copied: string;
+  asmListPrices: string;
+  asmNoMix: string;
+  asmResolution: string;
+  asmFx: string;
+  actionsTitle: string;
+  actionsIntro: string;
+  colActions: string;
+  colCredits: string;
+  faqTitle: string;
+  tableChecked: string;
+  sourceLink: string;
+  liveSummary: string;
+  liveInvalid: string;
+  liveReady: string;
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+  menu: string;
+  closeMenu: string;
+  toolTitle: string;
+  conversations: string;
+  conversationsHint: string;
+  actions: string;
+  actionsHint: string;
+  voiceActions: string;
+  voiceActionsHint: string;
+  users: string;
+  usersHint: string;
+  includedCredits: string;
+  includedCreditsHint: string;
+  moreOptions: string;
+  currency: string;
+  currencyNote: string;
+  buffer: string;
+  bufferNote: string;
+  discount: string;
+  discountNote: string;
+  discountClamped: string;
+  negative: string;
+  notANumber: string;
+  clamped: string;
+  outOfDate: string;
+  invalid: string;
+  working: string;
+  resultLabel: string;
+  monthlyCost: string;
+  perMonth: string;
+  perYear: string;
+  credits: string;
+  billableCredits: string;
+  bufferCredits: string;
+  includedApplied: string;
+  discountSaved: string;
+  arithmetic: string;
+  cheaperAt: string;
+  recommend: string;
+  premise: string;
+  mode: string;
+  monthly: string;
+  yearly: string;
+  basis: string;
+  howWorked: string;
+  unused: string;
+  overage: string;
+  calculated: string;
+  modelled: string;
+  unknown: string;
+  ratesChecked: string;
+  actionsTableTitle: string;
+  copyLink: string;
+  copyLinkDone: string;
+  copySummary: string;
+  copySummaryDone: string;
+  exportCsv: string;
+  copyFailed: string;
+  examplesTitle: string;
+  runExample: string;
+  assumptions: string;
+  excludedTitle: string;
+  sourcesNote: string;
+  cannotMix: string;
+  exampleApplied: string;
+  reset: string;
+  resetDone: string;
+  summary: string;
+  summaryInvalid: string;
+  ariaSlider: string;
+  actionsPerConversation: string;
+  conversationCount: string;
+  copiedSummaryAria: string;
+  notIncludedTitle: string;
+  notIncluded: string;
+  rateNote: (date: string) => string;
+  closingTitle: string;
+  closingBody: string;
+  closingCta: string;
+  legalToc: string;
+  backToTool: string;
+  contactName: string;
+  contactEmail: string;
+  contactMessage: string;
+  contactSend: string;
+  contactSending: string;
+  contactSaved: string;
+  contactLimited: string;
+  contactFailed: string;
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+export function uiStringsFor(language: SiteLocale | string): UiStrings {
+  void language;
+  return {
+    skipToContent: "Skip to content",
+    toolLabel: "Agentforce cost estimator",
+    "conversations-per-monthSlider": "Conversations a month, slider",
+    "actions-per-conversationSlider": "Actions per conversation, slider",
+    "conversations-per-monthSliderValue": "{n} a month",
+    "actions-per-conversationSliderValue": "{n} actions",
+    clampedTo: "Clamped to {x}. Enter a smaller number if that is not what you meant.",
+    "included-credits-per-month": "Included credits a month",
+"contracted-pack-rate": "Contracted price per 100,000 Flex Credits (USD)",
+    contractRateNote: "List price is $500. Enter your contract's rate if you negotiated one; every other price stays at list.",
+    safetyBuffer: "Add a {pct}% safety buffer",
+    cheapestAria: "Cheapest at this volume",
+    unitCost: "Unit cost",
+    checked: "Checked {date}",
+    creditsLine: "{base} credits for the usage{, } plus {buffer} buffer credits, minus {included} included, leaves {billable} billable.",
+    downloadCsv: "Download CSV",
+    copied: "Copied",
+    asmListPrices: "Every price is Salesforce's published list price on the date shown, not a quote. Where any source disagrees with Salesforce's pricing page, that page is right.",
+    asmNoMix: "Flex Credits and per-conversation pricing cannot be mixed in one org, so the recommendation picks one buying model, never a blend.",
+    asmResolution: "Per resolution counts 4 resolutions for every 5 conversations: that share is modelled, not published.",
+    asmFx: "Currency conversion uses fixed approximate rates; Salesforce bills in US dollars.",
+    actionsTitle: "What more actions per conversation cost",
+    actionsIntro: "Monthly totals at {n} conversations a month, standard actions only.",
+    colActions: "Actions a conversation",
+    colCredits: "Billable credits",
+    faqTitle: "Questions",
+    tableChecked: "Checked {date}.",
+    sourceLink: "Salesforce pricing page",
+    liveSummary: "{mode} is cheapest: {monthly} a month.",
+    liveInvalid: "Some figures are out of date: fix the marked field.",
+    liveReady: "Estimate ready.",
+
+    menu: "Menu",
+    closeMenu: "Close menu",
+    toolTitle: "Agentforce cost estimator",
+    conversations: "Conversations a month",
+    conversationsHint: "The number you expect, like 5,000",
+    actions: "Standard actions per conversation",
+    actionsHint: "20 credits each",
+    voiceActions: "Voice actions per conversation",
+    voiceActionsHint: "30 credits each",
+    users: "Employee user licenses",
+    usersHint: "For the per-user comparison",
+    includedCredits: "Included credits a month",
+    includedCreditsHint: "Credits your contract already contains",
+    moreOptions: "More options",
+    currency: "Currency",
+    currencyNote: "Converted at a fixed approximate rate; Salesforce bills in your contracted currency.",
+    buffer: "Add a 15% safety margin",
+    bufferNote: "For months that run heavier than planned",
+    discount: "Contracted discount",
+    discountNote: "0 to 100 percent",
+    discountClamped: "Discount limited to 0–100%.",
+    negative: "Negative numbers are not valid. Enter zero or more.",
+    notANumber: "Not a number. Type digits like 5,000 or 1.5M.",
+    clamped: "Clamped to {x}",
+    outOfDate: "Out of date",
+    invalid: "Invalid",
+    working: "Working",
+    resultLabel: "Your estimate",
+    monthlyCost: "Estimated monthly cost",
+    perMonth: "a month",
+    perYear: "a year",
+    credits: "credits a month",
+    billableCredits: "billable credits",
+    bufferCredits: "with the 15% margin",
+    includedApplied: "less included credits",
+    discountSaved: "discount saved",
+    arithmetic: "How it is worked out",
+    cheaperAt: "Cheaper at this volume",
+    recommend: "Recommended model",
+    premise: "Works if",
+    mode: "Pricing model",
+    monthly: "Monthly",
+    yearly: "Yearly",
+    basis: "Basis",
+    howWorked: "How it is worked out",
+    unused: "Unused credits",
+    overage: "Overage",
+    calculated: "Calculated",
+    modelled: "Modelled",
+    unknown: "Unknown",
+    ratesChecked: "Rates checked {date}",
+    actionsTableTitle: "Cost by actions per conversation",
+    copyLink: "Copy link",
+    copyLinkDone: "Link copied",
+    copySummary: "Copy summary",
+    copySummaryDone: "Summary copied",
+    exportCsv: "Export CSV",
+    copyFailed: "Copy failed. Select the summary and copy it by hand.",
+    examplesTitle: "Run a Salesforce example",
+    runExample: "Run",
+    assumptions: "Assumptions",
+    excludedTitle: "Not in this estimate",
+    sourcesNote: "Where sources disagree, Salesforce's pricing page is the reference; this page says when a figure is modelled.",
+    cannotMix: "Flex Credits and per-conversation pricing cannot be mixed in one org.",
+    exampleApplied: "Example loaded",
+    reset: "Reset",
+    resetDone: "Reset to defaults",
+    summary: "Summary",
+    summaryInvalid: "Some inputs are invalid; the figures below are out of date.",
+    ariaSlider: "{name}: {value}",
+    actionsPerConversation: "actions per conversation",
+    conversationCount: "conversations a month",
+    copiedSummaryAria: "Summary copied to the clipboard",
+    notIncludedTitle: "Not in this estimate:",
+    notIncluded: "Data 360, implementation, integrations, phone numbers and taxes.",
+    rateNote: (date: string) => `Rates checked ${date}.`,
+    closingTitle: "Estimate your monthly cost",
+    closingBody: "Type the usage you expect into the calculator on this page and read your figure in seconds.",
+    closingCta: "Open the calculator",
+    legalToc: "On this page",
+    backToTool: "Back to the calculator",
+    contactName: "Your name",
+    contactEmail: "Email for the reply",
+    contactMessage: "Your message",
+    contactSend: "Send message",
+    contactSending: "Sending",
+    contactSaved: "Thanks. Your message is stored and we reply to your email.",
+    contactLimited: "Too many messages from this connection. Wait a minute and try again.",
+    contactFailed: "That did not send. Try again, or write to the address above.",
+  };
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+export function uiStringsForContent(content: PageContent): UiStrings {
+  void content;
+  return uiStringsFor("en");
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
-}
