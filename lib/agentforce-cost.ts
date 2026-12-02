@@ -124,6 +124,15 @@ export function creditsFor(i: Pick<ToolInput, "conversations" | "actions" | "voi
   return { baseCredits: Math.round(base), bufferCredits: Math.round(withBuffer - base), credits: Math.round(withBuffer), includedApplied: Math.round(applied), billable: Math.round(Math.max(0, withBuffer - applied)) };
 }
 
+/** Money already converted to the selected currency, with enough decimals
+ *  that the arithmetic line multiplies out to the headline figure. */
+function moneyPrec(usd: number, currency: CurrencyCode): string {
+  const v = usd * CURRENCIES[currency].rate;
+  const sym = CURRENCIES[currency].symbol;
+  const s = v === 0 ? "0" : v < 1 ? v.toFixed(4) : (Math.round(v * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 });
+  return `${sym}${s}`;
+}
+
 export function estimate(i: ToolInput): Estimate {
   const c = creditsFor(i);
   const d = clampDiscount(i.discount) / 100;
@@ -134,20 +143,25 @@ export function estimate(i: ToolInput): Estimate {
   const resolutions = Math.round(i.conversations * 0.8); // modelled: 4 in 5 conversations end in a resolution
   const res = resolutions * PRICE_PER_RESOLUTION * (1 - d);
   const user = flexUsd + i.users * PRICE_PER_USER;
-  const spend = (usd: number) => (usd * CURRENCIES[i.currency].rate);
+  const cur = i.currency;
+  const spend = (usd: number) => (usd * CURRENCIES[cur].rate);
   const m = (n: number) => Math.round(n * 100) / 100;
-  const per = (usd: number, n: number) => (n > 0 ? money(usd / n, "USD") : money(0, "USD"));
-  const unit: Record<ModeId, string> = { flex: `${per(flexUsd, i.conversations)} a conversation`, conversation: `${money(PRICE_PER_CONVERSATION * (1 - d), "USD")} a conversation`, resolution: `${per(res, resolutions)} a resolution`, user: `${per(user, i.users)} a licensed user` };
+  const per = (usd: number, n: number) => (n > 0 ? moneyPrec(usd / n, cur) : moneyPrec(0, cur));
+  const unit: Record<ModeId, string> = { flex: `${per(flexUsd, i.conversations)} a conversation`, conversation: `${moneyPrec(PRICE_PER_CONVERSATION * (1 - d), cur)} a conversation`, resolution: `${per(res, resolutions)} a resolution`, user: `${per(user, i.users)} a licensed user` };
   const modes: ModeRow[] = [
-    { id: "flex", unit: unit.flex, monthly: m(spend(flexUsd)), yearly: m(spend(flexUsd * 12)), unused: c.billable === 0 ? "All included credits cover this usage" : "Unused credits roll over, within Salesforce's limits", overage: "Charged at your contracted rate on the next invoice", basis: "calculated", unitCost: `${money(creditUsd, i.currency)} a credit, ${money(creditUsd * CREDITS_STANDARD, i.currency)} an action`, detail: `${fmtInt(c.billable)} billable credits × ${money(creditUsd, "USD")} per credit` },
-    { id: "conversation", unit: unit.conversation, monthly: m(spend(conv)), yearly: m(spend(conv * 12)), unused: "No pool to forecast: each conversation bills as it happens", overage: "Every conversation bills, long or short", basis: "calculated", unitCost: `${money(PRICE_PER_CONVERSATION, i.currency)} a conversation`, detail: `${fmtInt(i.conversations)} conversations × ${money(PRICE_PER_CONVERSATION, "USD")}` },
-    { id: "resolution", unit: unit.resolution, monthly: m(spend(res)), yearly: m(spend(res * 12)), unused: "Bills closed issues only, so unresolved work costs nothing", overage: "A conversation with several resolutions bills several times", basis: "modelled", unitCost: `${money(PRICE_PER_RESOLUTION, i.currency)} a resolution`, detail: `${fmtInt(resolutions)} resolutions (80% of conversations) × ${money(PRICE_PER_RESOLUTION, "USD")}` },
-    { id: "user", unit: unit.user, monthly: m(spend(user)), yearly: m(spend(user * 12)), unused: "Licenses are paid whether or not an employee uses the agent", overage: "Usage still spends Flex Credits", basis: "calculated", unitCost: `${money(PRICE_PER_USER, i.currency)} a user a month, plus usage`, detail: `${fmtInt(i.users)} user licenses × ${money(PRICE_PER_USER, "USD")} + ${money(flexUsd, "USD")} Flex Credits` },
+    { id: "flex", unit: unit.flex, monthly: m(spend(flexUsd)), yearly: m(spend(flexUsd * 12)), unused: c.billable === 0 ? "All included credits cover this usage" : "Unused credits do not roll over into the next subscription term", overage: "Charged at your contracted rate on the next invoice", basis: "calculated", unitCost: `${moneyPrec(creditUsd, cur)} a credit, ${moneyPrec(creditUsd * CREDITS_STANDARD, cur)} an action`, detail: `${fmtInt(c.billable)} billable credits × ${moneyPrec(creditUsd, cur)} per credit` },
+    { id: "conversation", unit: unit.conversation, monthly: m(spend(conv)), yearly: m(spend(conv * 12)), unused: "No pool to forecast: each conversation bills as it happens", overage: "Every conversation bills, long or short", basis: "calculated", unitCost: `${moneyPrec(PRICE_PER_CONVERSATION, cur)} a conversation`, detail: `${fmtInt(i.conversations)} conversations × ${moneyPrec(PRICE_PER_CONVERSATION, cur)}` },
+    { id: "resolution", unit: unit.resolution, monthly: m(spend(res)), yearly: m(spend(res * 12)), unused: "Bills closed issues only, so unresolved work costs nothing", overage: "A conversation with several resolutions bills several times", basis: "modelled", unitCost: `${moneyPrec(PRICE_PER_RESOLUTION, cur)} a resolution`, detail: `${fmtInt(resolutions)} resolutions (80% of conversations) × ${moneyPrec(PRICE_PER_RESOLUTION, cur)}` },
+    { id: "user", unit: unit.user, monthly: m(spend(user)), yearly: m(spend(user * 12)), unused: "Licenses are paid whether or not an employee uses the agent", overage: "Usage still spends Flex Credits", basis: "calculated", unitCost: `${moneyPrec(PRICE_PER_USER, cur)} a user a month, plus usage`, detail: `${fmtInt(i.users)} user licenses × ${moneyPrec(PRICE_PER_USER, cur)} + ${moneyPrec(flexUsd, cur)} Flex Credits` },
   ];
   // Flex Credits and per-conversation pricing cannot be mixed in one org, so
   // the recommendation picks one of the three buying models, never a blend.
   const ranked = [...modes].sort((a, b) => a.monthly - b.monthly);
-  const cheapest = ranked[0].id;
+  // The recommendation ranks only the three modes priced straight from a list
+  // rate (calculated basis). Per resolution is modelled: it depends on how many
+  // conversations actually resolve, and it is billed in US dollars on closed
+  // cases only, so it is shown in the comparison but never recommended.
+  const cheapest = (ranked.find((m) => m.basis === "calculated") ?? ranked[0]).id;
   const prem: Record<ModeId, string> = {
     flex: "Conversations stay short and the volume is steady, so paying per action wastes nothing.",
     conversation: "Conversations run long (many actions each), so one flat price per conversation costs less than paying per action.",

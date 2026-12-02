@@ -86,6 +86,7 @@ export type UiStrings = {
   cheaperAt: string;
   recommend: string;
   premise: string;
+  recorule: string;
   mode: string;
   monthly: string;
   yearly: string;
@@ -221,6 +222,7 @@ export function uiStringsFor(language: SiteLocale | string): UiStrings {
     cheaperAt: "Cheaper at this volume: {mode}",
     recommend: "Recommended model",
     premise: "Works if",
+    recorule: "Ranked from the three list-rate modes; per resolution (modelled, USD-only) is shown but not ranked.",
     mode: "Pricing model",
     monthly: "Monthly",
     yearly: "Yearly",
