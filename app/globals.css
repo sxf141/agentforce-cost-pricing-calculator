@@ -34,8 +34,9 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: var(--brand); text-underline-offset: 3px; }
 a:hover { color: var(--brand-dark); }
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
-h1, h2, h3, h4, .lead { text-wrap: balance; line-height: 1.15; margin: 0 0 var(--s-3); font-weight: 650; letter-spacing: -0.01em; }
+h1, h2, h3, h4, .lead, .lede { text-wrap: balance; line-height: 1.15; margin: 0 0 var(--s-3); font-weight: 650; letter-spacing: -0.01em; }
 p, li, figcaption, dd, dt { text-wrap: pretty; }
+p.lede { line-height: 1.5; font-weight: 400; letter-spacing: 0; }
 p { margin: 0 0 var(--s-4); }
 ul:not(.plain) { padding-left: 1.25em; margin: 0 0 var(--s-4); }
 li { margin-bottom: var(--s-1); }
@@ -119,7 +120,7 @@ section { padding-block: var(--s-7); }
 /* calculator */
 .hero { padding-block: var(--s-6) var(--s-6); background: var(--brand); color: #fff; }
 .hero h1 { font-size: var(--h1); max-width: 22ch; }
-.hero .lede { font-size: 19px; max-width: 60ch; margin: 0; color: #fff; }
+.hero .lede { font-size: 19px; line-height: 1.5; max-width: 60ch; margin: 0; color: #fff; }
 .hero__head { margin-bottom: var(--s-5); }
 .tool { background: var(--surface); color: var(--ink); border-radius: 14px; padding: clamp(16px, 2.5vw, 32px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-6); }
 .tool__inputs { display: grid; gap: var(--s-4); align-content: start; }
@@ -189,7 +190,7 @@ details.disclosure__body { padding: 0 var(--s-4) var(--s-4); }
 table.data { width: 100%; border-collapse: collapse; font-size: var(--small); background: var(--surface); min-width: 560px; }
 table.data caption { text-align: left; font-weight: 600; padding: var(--s-3) var(--s-4) 0; color: var(--ink-2); }
 table.data th, table.data td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-table.data thead th { background: var(--brand); color: #fff; font-weight: 650; border: 0; }
+table.data thead th { background: var(--brand); color: #fff; font-weight: 650; border: 0; white-space: nowrap; }
 table.data tbody th { font-weight: 650; }
 table.data tr:last-child td, table.data tr:last-child th { border-bottom: 0; }
 table.data td.num, table.data th.num { text-align: right; }
@@ -261,8 +262,10 @@ p a:hover, li a:hover, .legal-foot a:hover { color: var(--ink); }
 .section-body + ul, .section-body + ol { max-width: 72ch; margin-left: auto; margin-right: auto; }
 .legal-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
 .legal-foot a:hover, .legal-foot a:focus-visible { color: var(--brand-dark); }
-.contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.contact-form { max-width: none; }
+.contact-form { display: grid; gap: var(--s-4); background: var(--bg); border-radius: var(--radius); padding: var(--s-5); max-width: 640px; }
+.contact-form input, .contact-form textarea { width: 100%; max-width: 100%; }
+.contact-form .btn { justify-self: start; min-width: 160px; }
+.contact-form [data-shipsite-status] { margin: 0; min-height: 24px; font-weight: 600; }
 
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
 table.data tbody th, table.data thead th { min-width: 11rem; }
@@ -273,7 +276,7 @@ table.data tbody th, table.data thead th { min-width: 11rem; }
 }
 table.data td { overflow-wrap: anywhere; }
 .contact-grid form { min-width: 0; }
-.contact-aside { min-width: 0; overflow-wrap: anywhere; }
+.contact-aside { min-width: 0; overflow-wrap: anywhere; max-width: 72ch; margin-top: var(--s-7); }
 .contact-item-title { display: block; }
 .legal-updated { color: var(--ink-2); margin: var(--s-5) 0 0; }
 

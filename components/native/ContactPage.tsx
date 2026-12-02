@@ -32,8 +32,7 @@ export default function ContactPage({ content, config }: { content: PageContent;
         <h1>{content.h1}</h1>
         <p className="lede">{content.description}</p>
       </header>
-      <div className="contact-grid">
-        <form data-shipsite-contact onSubmit={submit}>
+      <form className="contact-form" data-shipsite-contact onSubmit={submit}>
           <div className="field">
             <label htmlFor="contact-name">{t.contactName}</label>
             <input id="contact-name" name="name" autoComplete="name" />
@@ -48,8 +47,8 @@ export default function ContactPage({ content, config }: { content: PageContent;
           </div>
           <button className="btn btn-primary" type="submit" aria-busy={busy}>{busy ? t.contactSending : t.contactSend}</button>
           <p data-shipsite-status role="status" aria-live="polite">{status}</p>
-        </form>
-        <aside className="contact-aside">
+      </form>
+      <div className="contact-aside">
           {content.sections?.map((s) => (
             <section key={s.id} id={s.id} aria-labelledby={"c-" + s.id}>
               <h2 id={"c-" + s.id}>{s.title}</h2>
@@ -57,7 +56,6 @@ export default function ContactPage({ content, config }: { content: PageContent;
               {s.items && <ul>{s.items.map((it) => <li key={it.title}><strong className="contact-item-title">{it.title}</strong> {richText(it.body)}</li>)}</ul>}
             </section>
           ))}
-        </aside>
       </div>
     </main>
     </SiteFrame>
