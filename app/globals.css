@@ -199,7 +199,7 @@ table.data td.num, table.data th.num { text-align: right; }
 .pics figure { margin: 0; }
 .pics img { border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); }
 .pics figcaption { font-size: var(--small); color: var(--ink-2); margin-top: var(--s-2); }
-.faq { max-width: 72ch; }
+.faq > h2, .faq > details { max-width: 72ch; margin-inline: 0; }
 .faq h2 { text-align: left; }
 .faq details { background: var(--surface); border-radius: var(--radius); margin-bottom: var(--s-3); }
 .faq details > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: var(--s-3) var(--s-4); font-weight: 600; list-style: none; gap: var(--s-3); }
