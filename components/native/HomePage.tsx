@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import type { PageContent } from "../../lib/content";
 import { uiStringsFor, type UiStrings } from "../../lib/ui-strings";
@@ -68,13 +68,20 @@ type FieldProps = {
   setField: (k: FieldKey, v: string) => void; setNumber: (k: FieldKey, v: number) => void;
 };
 function ToolField({ id, k, hint, t, text, parsed, setField, setNumber }: FieldProps) {
+  // Keep the native reset value separate from the current scenario. Sliders,
+  // examples and shared links update the live value without redefining it.
+  const field = useRef<HTMLInputElement>(null);
+  const value = text[k];
+  useLayoutEffect(() => {
+    if (field.current && field.current.value !== value) field.current.value = value;
+  }, [value]);
   const p = parsed[k];
   const slider = k === "conversations" || k === "actions";
   const f = FIELDS.find((x) => x.id === id)!;
   return (
     <div className={`field${p.valid ? "" : " field-invalid"}${p.clampedTo !== null ? " field-clamped" : ""}`}>
       <label htmlFor={id}>{S(t, id)}</label>
-      <input id={id} name={id} data-tool-input={id} inputMode="decimal" autoComplete="off" value={text[k]} aria-invalid={!p.valid} aria-describedby={p.valid ? undefined : `${id}-error`} onInput={(e) => setField(k, e.currentTarget.value)} />
+      <input id={id} name={id} data-tool-input={id} inputMode="decimal" autoComplete="off" ref={field} defaultValue={String(DEFAULTS[k])} aria-invalid={!p.valid} aria-describedby={p.valid ? undefined : `${id}-error`} onInput={(e) => setField(k, e.currentTarget.value)} />
       {slider && (
         <div className="slider-row">
           <input type="range" id={`${id}-slider`} min={k === "actions" ? 1 : 0} max={f.max} step={f.step} value={Math.min(f.max, p.valid ? p.value : 0)} aria-label={S(t, `${id}Slider`)} aria-valuetext={S(t, `${id}SliderValue`, { n: fmtInt(p.value) })} onChange={(e) => setNumber(k, Number(e.target.value))} />
