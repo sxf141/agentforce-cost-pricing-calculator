@@ -9,6 +9,7 @@ export const CREDITS_STANDARD = 20;
 export const CREDITS_VOICE = 30;
 export const PRICE_PER_CONVERSATION = 2; // USD, list
 export const PRICE_PER_RESOLUTION = 2; // USD, list
+export const EMPLOYEE_ADDON_USD = 150; // Separate unmetered add-on, per employee per month
 export const PRICE_PER_USER = 5; // USD per user licence a month
 
 export type CurrencyCode = "USD" | "EUR" | "GBP" | "AUD" | "JPY" | "SEK";

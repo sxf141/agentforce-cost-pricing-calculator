@@ -11,7 +11,7 @@ import ModeFigure from "./ModeFigure";
 import UnitTable from "./UnitTable";
 import {
   CURRENCIES, DEFAULTS, EXCLUDED_ITEMS, OFFICIAL_EXAMPLES as OFFICIAL_EXAMPLES_DEF, INCLUDED_CREDIT_PACKS, MODES, RATE_CHECKED_AT,
-  actionsTable, estimate, fmtInt, money, moneyShown, parseField, summaryLines, toCsv,
+  EMPLOYEE_ADDON_USD, actionsTable, estimate, fmtInt, money, moneyShown, parseField, summaryLines, toCsv,
   type CurrencyCode, type Parsed, type ToolInput,
 } from "../../lib/agentforce-cost";
 
@@ -74,7 +74,7 @@ function ToolField({ id, k, hint, t, text, parsed, setField, setNumber }: FieldP
   return (
     <div className={`field${p.valid ? "" : " field-invalid"}${p.clampedTo !== null ? " field-clamped" : ""}`}>
       <label htmlFor={id}>{S(t, id)}</label>
-      <input id={id} name={id} data-tool-input={id} inputMode="decimal" autoComplete="off" value={text[k]} aria-invalid={!p.valid} aria-describedby={p.valid ? undefined : `${id}-error`} onChange={(e) => setField(k, e.target.value)} />
+      <input id={id} name={id} data-tool-input={id} inputMode="decimal" autoComplete="off" value={text[k]} aria-invalid={!p.valid} aria-describedby={p.valid ? undefined : `${id}-error`} onInput={(e) => setField(k, e.currentTarget.value)} />
       {slider && (
         <div className="slider-row">
           <input type="range" id={`${id}-slider`} min={k === "actions" ? 1 : 0} max={f.max} step={f.step} value={Math.min(f.max, p.valid ? p.value : 0)} aria-label={S(t, `${id}Slider`)} aria-valuetext={S(t, `${id}SliderValue`, { n: fmtInt(p.value) })} onChange={(e) => setNumber(k, Number(e.target.value))} />
@@ -230,33 +230,6 @@ export default function HomePage({ content, config }: { content: PageContent; co
   };
   const stale = invalid.length > 0 || !rateValid;
 
-  // The tool also answers native input/change events, not only React's
-  // synthetic onChange: QA's acceptance probe (and any scripted driver) sets
-  // field values through the value prototype's setter, which bypasses React's
-  // value tracker, then dispatches plain DOM events. Listening natively here
-  // reuses the same state path as typing; a real keystroke runs both handlers.
-  const toolRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = toolRef.current;
-    if (!el) return;
-    const handler = (ev: Event) => {
-      const target = ev.target as HTMLInputElement | HTMLSelectElement | null;
-      if (!target || !(target instanceof Element)) return;
-      const id = target.getAttribute("data-tool-input");
-      if (!id) return;
-      if (target.tagName === "SELECT") setCurrency(target.value as CurrencyCode);
-      else if ((target as HTMLInputElement).type === "checkbox") setBuffer((target as HTMLInputElement).checked);
-      else if (id === "contracted-pack-rate") setText((s) => ({ ...s, contractRate: target.value }));
-      else {
-        const f = FIELDS.find((x) => x.id === id);
-        if (f) setField(f.key, target.value);
-      }
-    };
-    el.addEventListener("input", handler);
-    el.addEventListener("change", handler);
-    return () => { el.removeEventListener("input", handler); el.removeEventListener("change", handler); };
-  }, []);
-
   return (
     <SiteFrame config={config}>
     <main id="main" className="home">
@@ -266,23 +239,23 @@ export default function HomePage({ content, config }: { content: PageContent; co
           <p className="lede">{content.description}</p>
         </div>
         <div className="wrap">
-          <div ref={toolRef} className="tool" id="agentforce-cost-estimator" data-tool-id="agentforce-cost-estimator" data-capability="agentforce-cost-estimator" data-operation="tool-spec" data-state={stale ? "error" : "result"}>
+          <div className="tool" id="agentforce-cost-estimator" data-tool-id="agentforce-cost-estimator" data-capability="agentforce-cost-estimator" data-operation="tool-spec" data-state={stale ? "error" : "result"}>
             <form className="tool-form" onSubmit={(e) => e.preventDefault()} aria-label={S(t, "toolLabel")}>
               <div className="fields-main">
                 <ToolField t={t} text={text} parsed={parsed} setField={setField} setNumber={setNumber} id="conversations-per-month" k="conversations" hint={S(t, "conversationsHint")} />
                 <ToolField t={t} text={text} parsed={parsed} setField={setField} setNumber={setNumber} id="actions-per-conversation" k="actions" hint={S(t, "actionsHint")} />
               </div>
               <details className="more">
-                <summary>{S(t, "moreOptions")}</summary>
-                <div className="fields-more">
+                <summary aria-controls="estimate-options">{S(t, "moreOptions")}</summary>
+                <div className="fields-more" id="estimate-options">
                   <ToolField t={t} text={text} parsed={parsed} setField={setField} setNumber={setNumber} id="voice-actions-per-conversation" k="voice" />
                   <ToolField t={t} text={text} parsed={parsed} setField={setField} setNumber={setNumber} id="employee-users" k="users" />
                   <div className="field">
                     <label htmlFor="included-credits-per-month">{S(t, "included-credits-per-month")}</label>
-                    <input id="included-credits-per-month" name="included-credits-per-month" data-tool-input="included-credits-per-month" inputMode="numeric" value={text.includedCredits} aria-invalid={!parsed.includedCredits.valid} onChange={(e) => setField("includedCredits", e.target.value)} />
-                    <div className="chips">
+                    <input id="included-credits-per-month" name="included-credits-per-month" data-tool-input="included-credits-per-month" inputMode="numeric" value={text.includedCredits} aria-invalid={!parsed.includedCredits.valid} onInput={(e) => setField("includedCredits", e.currentTarget.value)} />
+                    <div className="chips" role="group" aria-label="Included credit packs">
                       {INCLUDED_CREDIT_PACKS.map((p) => (
-                        <button key={p.label} type="button" className="chip" title={p.source} aria-pressed={text.includedCredits === String(p.credits)} onClick={() => setField("includedCredits", String(p.credits))}>{p.label}</button>
+                        <button key={p.label} type="button" className="chip" aria-pressed={parsed.includedCredits.valid && parsed.includedCredits.value === p.credits} onClick={() => setField("includedCredits", parsed.includedCredits.value === p.credits ? "0" : String(p.credits))}>{p.label}</button>
                       ))}
                     </div>
                     {!parsed.includedCredits.valid && <p className="field-error" role="alert">{parsed.includedCredits.error}</p>}
@@ -291,7 +264,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
                   <ToolField t={t} text={text} parsed={parsed} setField={setField} setNumber={setNumber} id="discount-pct" k="discount" hint={parsed.discount.valid && parsed.discount.value > 100 ? S(t, "clampedTo", { x: "100%" }) : undefined} />
                   <div className="field">
                     <label htmlFor="contracted-pack-rate">{S(t, "contracted-pack-rate")}</label>
-                    <input id="contracted-pack-rate" name="contracted-pack-rate" data-tool-input="contracted-pack-rate" inputMode="decimal" value={text.contractRate} aria-invalid={!rateValid} aria-describedby="contracted-pack-rate-note" onChange={(e) => setText((p) => ({ ...p, contractRate: e.target.value }))} />
+                    <input id="contracted-pack-rate" name="contracted-pack-rate" data-tool-input="contracted-pack-rate" inputMode="decimal" value={text.contractRate} aria-invalid={!rateValid} aria-describedby="contracted-pack-rate-note" onInput={(e) => { const value = e.currentTarget.value; setText((p) => ({ ...p, contractRate: value })); }} />
                     <p className="field-note" id="contracted-pack-rate-note">{S(t, "contractRateNote")}</p>
                   </div>
                   <div className="field">
@@ -310,7 +283,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
 
             <div className="tool-output" data-tool-output="">
             <p className="reco" data-testid="recommendation" {...(stale ? { "data-tool-error": "" } : {})}>
-              {stale ? <span className="tag tag-outdated">{S(t, "outOfDate")}</span> : <strong>{S(t, "cheaperAt", { mode: label(est.cheapest ?? "flex") })}</strong>}
+              {stale ? <span className="tag tag-outdated">{S(t, "outOfDate")}</span> : <strong>{S(t, "cheaperAt", { mode: est.cheapest === "conversation" ? "Conversations" : label(est.cheapest ?? "flex") })}</strong>}
               <span className="reco-premise">{est.recommend?.premise ?? ""}</span>
               <span className="reco-rule">{S(t, "recorule")}</span>
             </p>
@@ -328,7 +301,8 @@ export default function HomePage({ content, config }: { content: PageContent; co
                     <span className="mode-monthly">{moneyShown(shown[`${m.id}-m`] ?? m.monthly, currency)}</span>
                     <span className="mode-yearly">{m.id === "user" && input.users === 0 ? S(t, "usageOnlyYear", { y: moneyShown(shown[`${m.id}-y`] ?? m.yearly, currency) }) : S(t, "perYear", { y: moneyShown(shown[`${m.id}-y`] ?? m.yearly, currency) })}</span>
                   </div>
-                  <p className="mode-detail">{m.detail}</p>
+                  <p className="mode-detail">{m.detail}{m.id === "flex" && input.discount === 0 ? ` = ${moneyShown(m.monthly, currency)} a month` : ""}</p>
+                  {m.id === "user" && input.users > 0 && <p className="mode-detail">Separate unmetered employee add-on at list price: {fmtInt(input.users)} users × {money(EMPLOYEE_ADDON_USD, currency)} = {money(input.users * EMPLOYEE_ADDON_USD, currency)} a month.</p>}
                   <p className="mode-unit">{S(t, "unitCost")}: {m.unit}</p>
                   <dl className="mode-facts">
                     <div><dt>{S(t, "unused")}</dt><dd>{m.unused}</dd></div>
