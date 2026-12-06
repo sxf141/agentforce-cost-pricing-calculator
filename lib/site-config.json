@@ -1571,5 +1571,8 @@
       ]
     }
   ],
-  "footerNote": "An independent site, not affiliated with Salesforce. Every figure is an estimate from Salesforce's published list prices on the date shown, not a quote."
+  "footerNote": "An independent site, not affiliated with Salesforce. Every figure is an estimate from Salesforce's published list prices on the date shown, not a quote.",
+  "analyticsTags": {
+    "ga4": "G-TMK0KK6J9P"
+  }
 }
