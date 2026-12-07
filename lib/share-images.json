@@ -1,1 +1,8 @@
-{}
+{
+  "/images/budget-desk.png": {
+    "src": "/images/derived/share/budget-desk.09e64286.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "09e642866cb1b0239effbe3a41fc6ae56abff4b958234b8539526a2cd5477343"
+  }
+}
