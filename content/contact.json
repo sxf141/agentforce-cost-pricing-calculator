@@ -1,0 +1,48 @@
+{
+  "title": "Agentforce Cost Pricing Calculator | Contact",
+  "description": "Report an unexpected estimate, flag a rate card update, or ask about a message you sent.",
+  "h1": "Contact",
+  "heroText": "Use the form to write to the site owner. There’s no guaranteed reply time.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "calculator-feedback",
+      "title": "Calculator feedback",
+      "body": "If a cost estimate looks wrong, include the inputs, the result you saw, and the result you expected. Use sample numbers if your usage data is confidential.",
+      "items": [
+        {
+          "title": "Rate card update",
+          "body": "Send the public source link, its effective date if listed, and the entry that may need updating."
+        },
+        {
+          "title": "Missing feature",
+          "body": "Describe the scenario you were trying to model and the result you needed."
+        }
+      ]
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Privacy requests",
+      "body": "To ask about removing an earlier message, include its approximate date and subject. See the [Privacy Policy](/privacy/) for what to leave out of your request."
+    },
+    {
+      "id": "salesforce-support",
+      "title": "Salesforce support",
+      "body": "This is an independent site run by its owner and is not affiliated with Salesforce. For quotes, invoices, or eligibility for Salesforce Foundations, contact Salesforce directly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "name": "Contact",
+        "url": "https://site.example/contact/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Agentforce Cost Pricing Calculator"
+        }
+      }
+    ]
+  }
+}

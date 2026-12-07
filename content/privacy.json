@@ -1,0 +1,39 @@
+{
+  "title": "Agentforce Cost Pricing Calculator | Privacy Policy",
+  "description": "See where estimates are calculated, what happens to contact messages, and how to make a privacy request.",
+  "h1": "Privacy Policy",
+  "heroText": "This is an independent site run by its owner and is not affiliated with Salesforce.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "estimate-inputs",
+      "title": "Your estimate inputs",
+      "body": "The [Agentforce Pricing Calculator](/) calculates estimates in your browser. You don’t need to create an account or enter payment details to use it."
+    },
+    {
+      "id": "contact-messages",
+      "title": "Contact messages",
+      "body": "The site stores what you send through the form so the owner can review and respond to it. Leave out passwords, payment details, client records, and confidential contract terms.",
+      "items": [
+        {
+          "title": "Request removal",
+          "body": "Use the [contact form](/contact/) to ask the owner to remove a message you previously sent."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy Policy",
+        "url": "https://site.example/privacy/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Agentforce Cost Pricing Calculator"
+        }
+      }
+    ]
+  }
+}

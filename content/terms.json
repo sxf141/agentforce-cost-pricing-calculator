@@ -1,0 +1,33 @@
+{
+  "title": "Agentforce Cost Pricing Calculator | Terms of Use",
+  "description": "Read the terms for using the free calculator and relying on its estimates for budgeting.",
+  "h1": "Terms of Use",
+  "heroText": "The calculator is free to use. This site does not sell paid plans or collect payments.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "budgeting-use",
+      "title": "Budgeting, not buying",
+      "body": "Use the [calculator’s comparison of buying models](/) for initial budgeting. Before relying on an estimate per conversation or an Agentforce User License figure for a purchase, confirm the terms that apply to you with Salesforce."
+    },
+    {
+      "id": "independence",
+      "title": "Independent site",
+      "body": "This is an independent site run by its owner and is not affiliated with Salesforce. Salesforce and Agentforce names identify the products being estimated."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Terms of Use",
+        "url": "https://site.example/terms/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Agentforce Cost Pricing Calculator"
+        }
+      }
+    ]
+  }
+}
