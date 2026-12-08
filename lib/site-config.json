@@ -42,7 +42,7 @@
       "copyContractRef": "copy:2c81120c9ead8419109eadd381f0f1eab3df7be0f378df095ce1a3c350034fba",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/disclaimer/",
@@ -155,12 +155,46 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/agentforce-flex-credits/",
+      "contentKey": "agentforce-flex-credits",
+      "title": "Agentforce Flex Credits Cost per Action | Usage Estimator",
+      "description": "Convert monthly Agentforce actions into Flex Credits and USD usage cost. Model standard or voice actions and see how the estimate differs from your bill.",
+      "canonical": "/agentforce-flex-credits/",
+      "index": true,
+      "indexPolicy": "index",
+      "navLabel": "Flex Credits",
+      "publicExposure": true,
+      "routeArchetype": "tool",
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/agentforce-rate-card/",
+      "contentKey": "agentforce-rate-card",
+      "title": "Agentforce Rate Card | Billing Units and Quote Reconciliation",
+      "description": "Read an Agentforce quote line by line: compare published Flex Credit, conversation and add-on units, normalize pack prices and check your contract terms.",
+      "canonical": "/agentforce-rate-card/",
+      "index": true,
+      "indexPolicy": "index",
+      "navLabel": "Rate card",
+      "publicExposure": true,
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-08"
     }
   ],
   "nav": [
     {
       "label": "Calculator",
       "href": "/"
+    },
+    {
+      "label": "Flex Credits",
+      "href": "/agentforce-flex-credits/"
+    },
+    {
+      "label": "Rate card",
+      "href": "/agentforce-rate-card/"
     }
   ],
   "navGroups": [],

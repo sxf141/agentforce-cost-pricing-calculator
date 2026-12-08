@@ -1,0 +1,14 @@
+import type {NativeRouteProps} from './registry';
+import {SiteFooter,SiteHeader} from '../site/SiteChrome';
+import {renderCopy} from './renderCopy';
+import FlexUsage from './FlexUsage';
+const units=[['Flex Credits','$500 / 100,000 credits','20 credits per standard action; 30 per voice action. Count actions, not requests.'],['Conversations','$2 / conversation','Count billable conversations under the contract definition, not each message or action.'],['Flat Fee Access add-on','From $125 / user / month','Check the specific add-on and eligible edition. A seat is not a credit allowance.']];
+function UnitTable(){return <div className="rates"><table><caption>USD by billing unit</caption><thead><tr><th>Model</th><th>Published unit price</th><th>Quantity to check</th></tr></thead><tbody>{units.map(([model,price,note])=><tr key={model}><th scope="row">{model}</th><td>{price}</td><td>{note}</td></tr>)}</tbody></table></div>}
+export default function PricingResource({route,content,config}:NativeRouteProps){
+  const flex=route.contentKey==='agentforce-flex-credits';
+  return <><SiteHeader config={config}/><main id="main" className="pricing-resource"><h1>{content.h1}</h1><p>{content.heroText}</p>
+    {flex && <FlexUsage/>}
+    {content.sections.map(s=><section key={s.id} id={s.id}><h2>{s.title}</h2><div>{s.id==='list-prices'&&<UnitTable/>}<p>{renderCopy(s.body)}</p></div></section>)}
+    <small>Updated <time dateTime={route.lastModified}>{route.lastModified}</time></small>
+  </main><SiteFooter config={config}/></>;
+}

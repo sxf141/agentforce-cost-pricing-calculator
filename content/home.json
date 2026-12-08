@@ -33,7 +33,7 @@
     {
       "id": "rate-log",
       "title": "Published rate snapshot",
-      "body": "We checked these USD rates on December 1, 2026, against [Salesforce’s Agentforce price list](https://www.salesforce.com/agentforce/pricing/). Use the [Agentforce rate card index](https://www.salesforce.com/agentforce/rates/) to see how Salesforce bills for the actions you plan to use.",
+      "body": "We checked these USD rates on December 1, 2026, against [Salesforce’s Agentforce price list](https://www.salesforce.com/agentforce/pricing/). Use the [Agentforce rate card index](https://www.salesforce.com/agentforce/rates/) to see how Salesforce bills for the actions you plan to use. To match a quote line to its billing unit, use the [Agentforce rate card guide](/agentforce-rate-card/).",
       "items": [
         {
           "title": "Match the version",
@@ -87,7 +87,7 @@
     {
       "id": "worked-comparison",
       "title": "One fewer lookup",
-      "body": "Say your agent can check an order without a second lookup. Keep the request count the same so you can see what that one change does to the cost.",
+      "body": "Say your agent can check an order without a second lookup. Keep the request count the same so you can see what that one change does to the cost. Already know the number of actions? [Estimate Flex Credits cost directly](/agentforce-flex-credits/).",
       "steps": [
         {
           "title": "Before: two actions",

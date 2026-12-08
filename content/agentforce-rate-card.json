@@ -1,0 +1,14 @@
+{
+  "title": "Agentforce Rate Card | Billing Units and Quote Reconciliation",
+  "description": "Read an Agentforce quote line by line: compare published Flex Credit, conversation and add-on units, normalize pack prices and check your contract terms.",
+  "h1": "Agentforce rate card guide",
+  "heroText": "Start with the unit on your order form. A price per action, a price per conversation and a price per licensed user cover different things.",
+  "ctas": [],
+  "sections": [
+    {"id":"list-prices","title":"Published US list prices","body":"Source: [Salesforce Agentforce pricing](https://www.salesforce.com/agentforce/pricing/), checked December 8, 2026. Use the [Salesforce rate card library](https://www.salesforce.com/agentforce/rates/) to find the consumption terms that apply to your service and effective date."},
+    {"id":"normalize","title":"Put a quote on the same basis","body":"Match each quote line to its SKU, currency, unit and contract period. For credits, divide the quoted pack price by credits in that pack. For seats, multiply the monthly price by the licensed users and months in the term. Keep these subtotals separate until you know which charges apply together."},
+    {"id":"contract-example","title":"Example: a negotiated credit line","body":"Suppose a quote says $450 for 100,000 credits. Its effective rate is $0.0045 per credit, versus the published $0.005. Two such packs would commit $900 for 200,000 credits. Using only half of them would not halve that commitment. The $450 figure is illustrative, not a Salesforce offer."},
+    {"id":"reconcile","title":"Before you sign","body":"Ask which credits are included, when they expire, how overages are priced and whether unused balances carry forward. Check eligibility for the quoted model and separate Data 360, telephony, base licenses and taxes from Agentforce consumption. If the line total still differs, ask for the quantity, net unit price and term behind it."},
+    {"id":"forecast","title":"Apply the rate to your workload","body":"For a metered quote, [convert agent actions to Flex Credits](/agentforce-flex-credits/) first. To compare eligible buying models over a month or year, use the [Agentforce pricing calculator](/)."}
+  ]
+}
