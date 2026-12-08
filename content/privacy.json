@@ -1,0 +1,55 @@
+{
+  "title": "Privacy Policy — Agentforce Cost Pricing Calculator",
+  "description": "Privacy Policy for Agentforce Cost Pricing Calculator: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for Agentforce Cost Pricing Calculator. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: usage (source: browser; purpose: compute monthly/annual cost estimate from visitor-entered usage; retention: in-memory only, gone on page close; never transmitted; processor: first party; legal basis: not_applicable); usage (source: browser; purpose: restore saved scenarios on return visits; retention: browser localStorage until visitor clears it in the tool or clears site data; processor: first party; legal basis: not_applicable); usage (source: browser; purpose: cookieless aggregate page and interaction counts (no identifiers, no input values); retention: aggregate only, per platform default; processor: first party; legal basis: legitimate_interest); log (source: server; purpose: security and troubleshooting; retention: hosting provider default short-term log retention; processor: hosting provider (Cloudflare, assumed); legal basis: legitimate_interest); email (source: form; purpose: reply to corrections, data-rights requests and trademark inquiries; retention: deleted 12 months after the matter is closed; processor: first party and its email hosting provider; legal basis: legitimate_interest). No personal data beyond what is listed here is collected."
+    },
+    {
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: first party handles usage, usage, usage; hosting provider (Cloudflare, assumed) handles log; first party and its email hosting provider handles email. No other party receives it."
+    },
+    {
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: usage: in-memory only, gone on page close; never transmitted; usage: browser localStorage until visitor clears it in the tool or clears site data; usage: aggregate only, per platform default; log: hosting provider default short-term log retention; email: deleted 12 months after the matter is closed. When that period ends, the data is deleted."
+    },
+    {
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "monitored-contact-email-for-rights-and-trademark",
+      "title": "Monitored Contact Email For Rights And Trademark Requests",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "local-storage-and-cookies-section",
+      "title": "Local Storage And Cookies Section",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
+    {
+      "id": "non-affiliation-with-salesforce-inc",
+      "title": "Non-Affiliation With Salesforce, Inc.",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-07"
+  }
+}

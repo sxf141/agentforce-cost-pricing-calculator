@@ -1,0 +1,34 @@
+{
+  "title": "Agentforce Cost Pricing Calculator | Disclaimer",
+  "description": "See which costs the Agentforce estimate excludes, when comparisons apply, and where to verify rates before buying.",
+  "h1": "Disclaimer",
+  "heroText": "This is an independent site run by its owner and is not affiliated with Salesforce. Agentforce and Salesforce are trademarks of Salesforce, Inc. The calculator provides estimates, not quotes or invoices.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "excluded-costs",
+      "title": "What estimates exclude",
+      "body": "The [calculator](/) uses published list rates, not negotiated contract pricing. Figures exclude discounts, taxes, Data 360 credits and other consumption services."
+    },
+    {
+      "id": "comparison-conditions",
+      "title": "When comparisons apply",
+      "body": "Compare options for the same workload only if both apply to your deployment. Verify eligibility, commitment and true-up terms, and whether the options are mutually exclusive; do not stack alternatives or treat a lower listed figure as guaranteed savings."
+    },
+    {
+      "id": "verify-a-rate",
+      "title": "Where to verify rates",
+      "body": "The [Agentforce price list](https://www.salesforce.com/agentforce/pricing/) and [rate card index](https://www.salesforce.com/agentforce/rates/) were checked on December 1, 2026; prices may change. To flag a discrepancy, use the [contact form](/contact/) and include the rate and source link."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Disclaimer",
+    "url": "https://site.example/disclaimer/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Agentforce Cost Pricing Calculator"
+    }
+  }
+}

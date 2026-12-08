@@ -1,0 +1,16 @@
+{
+  "name": "Agentforce Cost Pricing Calculator",
+  "short_name": "Agentforce Cost Pricing ",
+  "description": "Estimate monthly and annual Agentforce costs with published rates. Compare usage scenarios in your browser without an account.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffd17a",
+  "theme_color": "#ffd17a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

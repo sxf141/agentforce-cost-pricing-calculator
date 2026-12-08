@@ -1,0 +1,788 @@
+{
+  "title": "Agentforce Cost Pricing Calculator",
+  "description": "Estimate monthly and annual Agentforce costs with published rates. Compare usage scenarios in your browser without an account.",
+  "brandName": "Agentforce Cost Pricing Calculator",
+  "domain": "agentforce-cost-pricing-calculator.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Free Agentforce Pricing Calculator | Monthly and Annual Costs",
+      "description": "Use this free Agentforce pricing calculator to estimate costs by month and year. Compare two usage plans without an account.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Calculator",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "7cb092d89fd2481572581f62d86c6b4b98c0b5c87248d4477cec1022807de116",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:2c81120c9ead8419109eadd381f0f1eab3df7be0f378df095ce1a3c350034fba",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/disclaimer/",
+      "contentKey": "disclaimer",
+      "title": "Agentforce Cost Pricing Calculator | Disclaimer",
+      "description": "See which costs the Agentforce estimate excludes, when comparisons apply, and where to verify rates before buying.",
+      "index": true,
+      "canonical": "/disclaimer/",
+      "navLabel": "Disclaimer",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/disclaimer/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "91823726f6a404a8ea2296b2d5118ebfd783ceeb1d06e95d0ce5fd0e779c6d43",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4e1140f43ef674fdce03a06d547579b1e6c13228acdb54bd0a2b308834f7a639",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Agentforce Cost Pricing Calculator | Contact",
+      "description": "Report an unexpected estimate, flag a rate card update, or ask about a message you sent.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "54362ebebbcf49629e60dd4a666b61b7a92e0a114bc21f9be352e432375613f5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:cd9fcf8ffef9fff0eaf14eb2868d24044d9486f8ad37d4bdb8b4be39288d99b2",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Agentforce Cost Pricing Calculator | Privacy Policy",
+      "description": "See where estimates are calculated, what happens to contact messages, and how to make a privacy request.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6365f056af5bff29602933f1b63420d6c172bb85d0e3d27cb258adea804a1c33",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:46b1176936a7473a9e08de25c02c6b5f9e3ec61e8987fbc623979a19a1f15a5b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Agentforce Cost Pricing Calculator | Terms of Use",
+      "description": "Read the terms for using the free calculator and relying on its estimates for budgeting.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "fef04a443c7ba981eff8cb91e7af265cbb2c79f4291db77b46b1896745c2a4cc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a1d3195317b1d0d02251becc6ebea45229abb4f45b98151f5b5bf6ae4d68f799",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/agentforce-flex-credits/",
+      "contentKey": "agentforce-flex-credits",
+      "title": "Agentforce Flex Credits Cost per Action | Usage Estimator",
+      "description": "Convert monthly Agentforce actions into Flex Credits and USD usage cost. Model standard or voice actions and see how the estimate differs from your bill.",
+      "canonical": "/agentforce-flex-credits/",
+      "index": true,
+      "indexPolicy": "index",
+      "navLabel": "Flex Credits",
+      "publicExposure": true,
+      "routeArchetype": "tool",
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/agentforce-rate-card/",
+      "contentKey": "agentforce-rate-card",
+      "title": "Agentforce Rate Card | Billing Units and Quote Reconciliation",
+      "description": "Read an Agentforce quote line by line: compare published Flex Credit, conversation and add-on units, normalize pack prices and check your contract terms.",
+      "canonical": "/agentforce-rate-card/",
+      "index": true,
+      "indexPolicy": "index",
+      "navLabel": "Rate card",
+      "publicExposure": true,
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-08"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Calculator",
+      "href": "/"
+    },
+    {
+      "label": "Flex Credits",
+      "href": "/agentforce-flex-credits/"
+    },
+    {
+      "label": "Rate card",
+      "href": "/agentforce-rate-card/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#ffd17a",
+    "surface": "#ffffff",
+    "text": "#232820",
+    "accent": "#653c08",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [],
+    "typeScale": 1.35,
+    "headingWeight": 650,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1184,
+    "colors": {
+      "background": "#ffd17a",
+      "surface": "#ffffff",
+      "text": "#232820",
+      "accent": "#653c08",
+      "secondary": "#edf0e8",
+      "gradient": {
+        "angle": 195,
+        "from": "#edbf6c",
+        "to": "#d1a458"
+      },
+      "font": "'Public Sans', Arial, sans-serif",
+      "headingFont": "'Hanken Grotesk', Arial, sans-serif"
+    },
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.85,
+        "group": 1,
+        "section": 1.2
+      },
+      "textureOpacity": 0
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "What does one lookup cost?",
+      "lede": "Estimate Agentforce spending by month and year, then see what changes when your agent takes one fewer action."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "tool",
+              "variant": "共用起点的基准与调整金额带",
+              "capability": "usage-estimate"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works"
+        },
+        {
+          "type": "table",
+          "source": "rate-log"
+        },
+        {
+          "type": "steps",
+          "source": "worked-comparison"
+        },
+        {
+          "type": "prose",
+          "source": "buying-models"
+        },
+        {
+          "type": "prose",
+          "source": "review-result"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "actions",
+          "source": "return-to-estimate"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "calculator-feedback"
+          },
+          {
+            "type": "prose",
+            "source": "privacy-requests"
+          },
+          {
+            "type": "prose",
+            "source": "salesforce-support"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "estimate-inputs"
+          },
+          {
+            "type": "prose",
+            "source": "contact-messages"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "budgeting-use"
+          },
+          {
+            "type": "prose",
+            "source": "independence"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/disclaimer/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "excluded-costs"
+          },
+          {
+            "type": "prose",
+            "source": "comparison-conditions"
+          },
+          {
+            "type": "prose",
+            "source": "verify-a-rate"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "共用起点的基准与调整金额带",
+                "capability": "usage-estimate"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "table",
+            "source": "rate-log"
+          },
+          {
+            "type": "steps",
+            "source": "worked-comparison"
+          },
+          {
+            "type": "prose",
+            "source": "buying-models"
+          },
+          {
+            "type": "prose",
+            "source": "review-result"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "return-to-estimate"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "usage-estimate",
+      "title": "Estimate my cost",
+      "jtbd": "按生产环境月请求数和每次动作数换算点数及月年支出，对同一时期内适用的购买方式比较价格。",
+      "inputs": [
+        {
+          "id": "volume",
+          "kind": "number",
+          "label": "Requests per month",
+          "required": true
+        },
+        {
+          "id": "actions",
+          "kind": "number",
+          "label": "Actions per request",
+          "required": true
+        },
+        {
+          "id": "basis",
+          "kind": "select",
+          "label": "Pricing basis",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard actions"
+            },
+            {
+              "value": "voice",
+              "label": "Voice actions"
+            },
+            {
+              "value": "conversation",
+              "label": "Conversations"
+            }
+          ]
+        },
+        {
+          "id": "seats",
+          "kind": "number",
+          "label": "Eligible add-on seats"
+        },
+        {
+          "id": "seat-rate",
+          "kind": "number",
+          "label": "Contract price per seat per month (USD)"
+        }
+      ],
+      "output": {
+        "label": "Estimated monthly cost",
+        "description": "标准每动作20点，语音30点；每100000点500美元。对话计费每次2美元，不使用动作数。只对适用的场景排名，座席金额使用输入的合同单价。显示年额、算式和调整差额。"
+      },
+      "acceptance": [
+        {
+          "id": "order-status",
+          "given": {
+            "volume": "600",
+            "actions": "2",
+            "basis": "standard"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "24,000"
+            },
+            {
+              "kind": "contains",
+              "value": "$120"
+            },
+            {
+              "kind": "contains",
+              "value": "$1,440"
+            }
+          ]
+        },
+        {
+          "id": "voice",
+          "given": {
+            "volume": "300",
+            "actions": "4",
+            "basis": "voice"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "36,000"
+            },
+            {
+              "kind": "contains",
+              "value": "$180"
+            }
+          ]
+        },
+        {
+          "id": "flat-price-wins",
+          "given": {
+            "volume": "1500",
+            "actions": "30",
+            "basis": "standard",
+            "seats": "200",
+            "seat-rate": "150"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "$3,000"
+            },
+            {
+              "kind": "contains",
+              "value": "Cheaper at this volume: Conversations"
+            },
+            {
+              "kind": "contains",
+              "value": "$30,000"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "所有算术在设备执行。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "formula"
+    ],
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "426c384b4ba5ea21b36a12327313c23fdd0aa0f444ee86b44fe1ccdd1bdaaa2c",
+  "assetPlan": [
+    {
+      "path": "/images/budget-desk.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Calculator and highlighters beside printed budget sheets",
+      "source": "https://images.pexels.com/photos/7054399/pexels-photo-7054399.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/monthly-budget-planning-7054399/",
+      "license": "pexels-license",
+      "attribution": "Kindel Media via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/how-estimate-built.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "A hand pressing a calculator beside a notebook",
+      "source": "https://images.pexels.com/photos/6958540/pexels-photo-6958540.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-using-a-calculator-6958540/",
+      "license": "pexels-license",
+      "attribution": "kaboompics via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/what-moves-number.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Three people reviewing documents at a table",
+      "source": "https://images.pexels.com/photos/12903101/pexels-photo-12903101.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/employees-sitting-at-table-in-office-discussing-12903101/",
+      "license": "pexels-license",
+      "attribution": "Mizuno K via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "review-result",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/why-free-desk.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Laptop and notebook on a wooden desk",
+      "source": "https://images.pexels.com/photos/10567169/pexels-photo-10567169.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/desk-with-laptop-and-office-supplies-10567169/",
+      "license": "pexels-license",
+      "attribution": "Ron Lach via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "return-to-estimate",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/contact-desk.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Hands typing on a laptop keyboard",
+      "source": "https://images.pexels.com/photos/1181644/pexels-photo-1181644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/grayscale-photography-of-a-woman-working-in-front-of-laptop-1181644/",
+      "license": "pexels-license",
+      "attribution": "Christina Morillo via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "calculator-feedback",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": ""
+    },
+    {
+      "path": "/images/entities/flex-usd.svg",
+      "subject": "Flex Credits",
+      "purpose": "",
+      "alt": "Flex Credits",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "flex-usd",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/conversation-usd.svg",
+      "subject": "Conversations",
+      "purpose": "",
+      "alt": "Conversations",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "conversation-usd",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#FFD17A;--text:#232820;--accent:#653C08;--surface:#FFFFFF;--secondary:#EDF0E8;--space:8px}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:17px/1.55 'Public Sans',Arial,sans-serif}.container{width:min(1184px,calc(100% - 32px));margin-inline:auto}h1,h2,h3,.lead{text-wrap:balance;font-family:'Hanken Grotesk',Arial,sans-serif}p,li,figcaption{text-wrap:pretty;max-width:72ch}.section+.section{margin-block-start:48px}button,input,select{font:inherit;min-height:48px;border-radius:6px}select{appearance:none;padding-inline-end:32px}input,select{border:2px solid #686f63}input:active,select:active{background:#f6e9cc}button{padding-inline:24px;background:var(--accent);color:white}button:hover{background:#533007}button:active{background:#392002}button:disabled,button[aria-disabled=true]{background:#d8c4a5;color:#322e28}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.estimate{background:white;border-radius:16px;padding:32px}.estimate output,td{font-variant-numeric:tabular-nums}@media(max-width:720px){.estimate{padding:16px}.fields>*{min-width:0}.table-scroll{overflow-x:auto}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "usage-estimate"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/budget-desk.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Estimate",
+      "links": [
+        {
+          "label": "Calculator",
+          "href": "/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Terms and scope",
+      "links": [
+        {
+          "label": "Disclaimer",
+          "href": "/disclaimer/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Independent estimates, not Salesforce quotes.",
+  "analyticsTags": {
+    "ga4": "G-TMK0KK6J9P"
+  }
+}

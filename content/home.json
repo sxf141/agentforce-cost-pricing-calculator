@@ -1,0 +1,217 @@
+{
+  "title": "Free Agentforce Pricing Calculator | Monthly and Annual Costs",
+  "description": "Use this free Agentforce pricing calculator to estimate costs by month and year. Compare two usage plans without an account.",
+  "h1": "Agentforce Cost / Pricing Calculator",
+  "heroText": "Use this free Agentforce pricing calculator to see what you might spend each month and year. Compare two usage plans in your browser. You don't need an account. This independent site is run by its owner and has no ties to Salesforce.",
+  "ctas": [
+    {
+      "label": "Estimate my cost",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How costs are calculated",
+      "body": "Pick one job for your agent, such as checking an order. Use the same billing period for all your numbers.",
+      "steps": [
+        {
+          "title": "Forecast the workload",
+          "body": "Multiply requests per workday by workdays per month. Work out each team's monthly total, then add them up. A weekday pilot and a support desk that's open every day need different day counts."
+        },
+        {
+          "title": "Count what runs",
+          "body": "For Flex Credits, count each action the agent takes. If it looks up a record and then updates it, that's two actions. Count steps the agent repeats and steps it takes when a request doesn't go as planned."
+        },
+        {
+          "title": "Convert usage to dollars",
+          "body": "For each action type, multiply its monthly count by the credits it takes. Add the credits, then multiply by the price per credit. If you pay per conversation, skip the action count. Multiply the number of conversations by the price for one."
+        }
+      ]
+    },
+    {
+      "id": "rate-log",
+      "title": "Published rate snapshot",
+      "body": "We checked these USD rates on December 1, 2026, against [Salesforce’s Agentforce price list](https://www.salesforce.com/agentforce/pricing/). Use the [Agentforce rate card index](https://www.salesforce.com/agentforce/rates/) to see how Salesforce bills for the actions you plan to use. To match a quote line to its billing unit, use the [Agentforce rate card guide](/agentforce-rate-card/).",
+      "items": [
+        {
+          "title": "Match the version",
+          "body": "The index linked to a Flex Credits rate card dated November 30, 2026. That date tells you which version you have. Check your contract to see if those rates apply to you."
+        },
+        {
+          "title": "Revisit older budgets",
+          "body": "Check for newer rates before you share the budget for review. If a rate has changed, use the [contact form](/contact/) and include the line in the source that shows the new rate."
+        }
+      ],
+      "table": {
+        "caption": "Published USD consumption rates",
+        "columns": [
+          "Pricing basis",
+          "List rate",
+          "Billing unit"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Flex Credits",
+              "$500",
+              "100,000 credits"
+            ],
+            "status": "working",
+            "recordKey": "flex-usd",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          },
+          {
+            "cells": [
+              "Conversations",
+              "$2",
+              "One conversation"
+            ],
+            "status": "working",
+            "recordKey": "conversation-usd",
+            "evidenceRefs": [
+              "ev_011"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.salesforce.com/agentforce/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-01"
+      }
+    },
+    {
+      "id": "worked-comparison",
+      "title": "One fewer lookup",
+      "body": "Say your agent can check an order without a second lookup. Keep the request count the same so you can see what that one change does to the cost. Already know the number of actions? [Estimate Flex Credits cost directly](/agentforce-flex-credits/).",
+      "steps": [
+        {
+          "title": "Before: two actions",
+          "body": "The [Salesforce order-status example](https://www.salesforce.com/agentforce/pricing/) uses 20 requests a day for 30 days. Each request takes 40 credits. That's 600 requests × 40 credits = 24,000 credits, or $120 for the month at the listed USD rate."
+        },
+        {
+          "title": "After: one action",
+          "body": "Say one action does the same job and takes 20 credits per request. At the same volume, that's 12,000 credits, or $60 for the month. You save $60 only if the new steps still get the job done."
+        },
+        {
+          "title": "Check service quality",
+          "body": "Keep the second lookup if it checks a different record or stops a bad update. Test both versions on the same requests. Before you budget for savings, see how often each version finishes the job or hands it to a person."
+        }
+      ]
+    },
+    {
+      "id": "buying-models",
+      "title": "Usage versus commitment",
+      "body": "A pricing model tells you what counts as use. The [published buying terms](https://www.salesforce.com/agentforce/pricing/), checked December 1, 2026, tell you when you pay and what you may owe at a minimum.",
+      "items": [
+        {
+          "title": "PayGo",
+          "body": "You make no upfront commitment and pay after each month. Budget for the busiest month you expect. An average can hide the cash you'll need during a launch or peak season."
+        },
+        {
+          "title": "Pre-Commit",
+          "body": "If you use less than you agreed to, you may owe the gap at the end of the term. Ask for the minimum and the terms in writing. Compare the total you might owe with PayGo."
+        },
+        {
+          "title": "Pre-Purchase",
+          "body": "You pay up front for a balance you can use during the term. Weigh what you pay at signing against how much of the balance you expect to use."
+        },
+        {
+          "title": "Outcome-based terms",
+          "body": "If your Help Agent offer charges per resolution, check what counts as a case solved. Don't count a case just because it was opened or passed to a person."
+        }
+      ]
+    },
+    {
+      "id": "review-result",
+      "title": "Before approving a budget",
+      "body": "Use the Agentforce pricing calculator to see which guess could change your budget the most. Ask someone to measure it or confirm it in writing.",
+      "items": [
+        {
+          "title": "Keep a baseline",
+          "body": "Note the job, the months it covers, and the date you made the estimate. The next reviewer can then see if the workload or the price has changed."
+        },
+        {
+          "title": "Test the expensive path",
+          "body": "Sample cases that need more work, not just easy ones. If those cases take extra steps, find out what share of requests they make up before you set an action count for the whole queue."
+        },
+        {
+          "title": "Add separate budget lines",
+          "body": "Check the [estimate disclaimer](/disclaimer/) for costs the tool leaves out. List those costs on their own lines so no one takes the usage estimate for the full budget."
+        },
+        {
+          "title": "Protect customer details",
+          "body": "Use totals from your pilot. Leave case notes and account details out of budget documents. See the [privacy policy](/privacy/) for how the site handles your activity."
+        }
+      ]
+    },
+    {
+      "id": "return-to-estimate",
+      "title": "Estimate your own rollout",
+      "body": "[Calculate your cost](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How should I budget for a seasonal rollout?",
+      "answer": "Estimate each month on its own, then add up the costs. If you just multiply one month by 12, you could miss a slow start or a busy season."
+    },
+    {
+      "question": "Can I convert a USD estimate into my contract currency?",
+      "answer": "Use the list price or your quote in the currency you'll pay in. An exchange rate won't tell you what the vendor charges. [Salesforce lists currency-specific prices](https://www.salesforce.com/agentforce/pricing/) next to the USD rates."
+    },
+    {
+      "question": "Does a usage estimate tell me how many employee licenses to buy?",
+      "answer": "No. Count the people who need access, not the tasks they do. Check the [vendor’s licensing options](https://www.salesforce.com/agentforce/pricing/) and ask which rights your team gets before you budget for seats."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Agentforce Cost Pricing Calculator",
+        "url": "https://site.example/",
+        "applicationCategory": "BusinessApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How should I budget for a seasonal rollout?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Estimate distinct months and add the results when traffic will vary. Multiplying a single representative month by 12 assumes the same usage all year, which can miss a pilot ramp or a peak support period."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert a USD estimate into my contract currency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the vendor’s published price or your quoted rate in the contract currency rather than converting a USD result at a market exchange rate. Salesforce lists currency-specific prices alongside the USD amounts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a usage estimate tell me how many employee licenses to buy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Count employees who need access separately from the activities they perform. Check the vendor’s licensing options and ask which entitlements apply to your deployment before treating a usage estimate as a seat budget."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
