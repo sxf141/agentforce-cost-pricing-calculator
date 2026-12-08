@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import {estimate} from './estimate.ts';
+import {estimate} from './estimate';
 const decimal = new Intl.NumberFormat('en-US');
 const usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 export default function FlexUsage(){

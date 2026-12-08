@@ -4,12 +4,12 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
-import PricingResource from "./PricingResource.tsx";
-import HomePage from "./HomePage.tsx";
-import ContactPage from "./ContactPage.tsx";
-import DisclaimerPage from "./DisclaimerPage.tsx";
-import PrivacyPage from "./PrivacyPage.tsx";
-import TermsPage from "./TermsPage.tsx";
+import PricingResource from "./PricingResource";
+import HomePage from "./HomePage";
+import ContactPage from "./ContactPage";
+import DisclaimerPage from "./DisclaimerPage";
+import PrivacyPage from "./PrivacyPage";
+import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
