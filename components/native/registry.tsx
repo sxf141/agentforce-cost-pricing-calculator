@@ -23,7 +23,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
-  "/agentforce-flex-credits/": PricingResource,
+  "/agentforce-flex-credits-cost/": PricingResource,
   "/agentforce-rate-card/": PricingResource,
   "/contact/": ContactPage,
   "/disclaimer/": DisclaimerPage,

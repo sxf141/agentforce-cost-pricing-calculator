@@ -157,11 +157,11 @@
       "lastModified": "2026-12-07"
     },
     {
-      "path": "/agentforce-flex-credits/",
+      "path": "/agentforce-flex-credits-cost/",
       "contentKey": "agentforce-flex-credits",
       "title": "Agentforce Flex Credits Cost per Action | Usage Estimator",
       "description": "Convert monthly Agentforce actions into Flex Credits and USD usage cost. Model standard or voice actions and see how the estimate differs from your bill.",
-      "canonical": "/agentforce-flex-credits/",
+      "canonical": "/agentforce-flex-credits-cost/",
       "index": true,
       "indexPolicy": "index",
       "navLabel": "Flex Credits",
@@ -190,7 +190,7 @@
     },
     {
       "label": "Flex Credits",
-      "href": "/agentforce-flex-credits/"
+      "href": "/agentforce-flex-credits-cost/"
     },
     {
       "label": "Rate card",

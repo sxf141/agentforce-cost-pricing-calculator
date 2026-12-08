@@ -87,7 +87,7 @@
     {
       "id": "worked-comparison",
       "title": "One fewer lookup",
-      "body": "Say your agent can check an order without a second lookup. Keep the request count the same so you can see what that one change does to the cost. Already know the number of actions? [Estimate Flex Credits cost directly](/agentforce-flex-credits/).",
+      "body": "Say your agent can check an order without a second lookup. Keep the request count the same so you can see what that one change does to the cost. Already know the number of actions? [Estimate Flex Credits cost directly](/agentforce-flex-credits-cost/).",
       "steps": [
         {
           "title": "Before: two actions",
