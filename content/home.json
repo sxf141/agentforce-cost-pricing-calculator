@@ -2,7 +2,7 @@
   "title": "Free Agentforce Pricing Calculator | Monthly and Annual Costs",
   "description": "Use this free Agentforce pricing calculator to estimate costs by month and year. Compare two usage plans without an account.",
   "h1": "Agentforce Cost / Pricing Calculator",
-  "heroText": "Use this free Agentforce pricing calculator to see what you might spend each month and year. Compare two usage plans in your browser. You don't need an account. This independent site is run by its owner and has no ties to Salesforce.",
+  "heroText": "Agentforce Conversations costs $2 per billable conversation at US list price. With Flex Credits, you pay for actions instead. Compare cost per conversation and monthly spend below. No account needed. Independent of Salesforce.",
   "ctas": [
     {
       "label": "Estimate my cost",
@@ -87,7 +87,7 @@
     {
       "id": "worked-comparison",
       "title": "One fewer lookup",
-      "body": "Say your agent can check an order without a second lookup. Keep the request count the same so you can see what that one change does to the cost. Already know the number of actions? [Estimate Flex Credits cost directly](/agentforce-flex-credits-cost/).",
+      "body": "Say your agent can check an order without a second lookup. Keep the request count the same so you can see what that one change does to the cost. Already know the number of actions? [Estimate Flex Credits cost directly](/agentforce-flex-credits-cost/). Here, each order-status request is one billable conversation. These list-price estimates assume no included credits, add-ons or discounts.",
       "steps": [
         {
           "title": "Before: two actions",
@@ -101,7 +101,38 @@
           "title": "Check service quality",
           "body": "Keep the second lookup if it checks a different record or stops a bad update. Test both versions on the same requests. Before you budget for savings, see how often each version finishes the job or hands it to a person."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Cost per conversation at US list prices",
+        "columns": [
+          "Billing scenario",
+          "Per conversation",
+          "600 conversations"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Two standard actions",
+              "$0.20",
+              "$120"
+            ]
+          },
+          {
+            "cells": [
+              "One standard action",
+              "$0.10",
+              "$60"
+            ]
+          },
+          {
+            "cells": [
+              "Conversations plan",
+              "$2.00",
+              "$1,200"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "buying-models",
@@ -138,6 +169,10 @@
     }
   ],
   "faq": [
+    {
+      "question": "When does the $2 conversation price beat Flex Credits?",
+      "answer": "At US list prices, one standard action uses 20 credits at $0.005 each, or $0.10. At 20 standard actions per conversation the two models tie; above 20, the flat price costs less. This assumes no included credits or buffer. Count billable conversations under your contract, not individual chat messages."
+    },
     {
       "question": "How should I budget for a seasonal rollout?",
       "answer": "Estimate each month on its own, then add up the costs. If you just multiply one month by 12, you could miss a slow start or a busy season."
