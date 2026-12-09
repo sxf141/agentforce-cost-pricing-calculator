@@ -2,7 +2,7 @@
   "title": "How Much Does Agentforce Cost? Pricing Options Explained (2026)",
   "description": "A plain-English answer to how much Agentforce costs: per-conversation Flex Credits, per-user add-on pricing and per-resolution models, with worked cost examples.",
   "h1": "How much does Agentforce cost?",
-  "heroText": "It depends on the pricing model you choose. At published US list prices, Flex Credits cost $0.005 per credit ($500 for a 100,000-credit pack), so a typical conversation costs a few dollars or less; per-user and per-resolution contracts are quoted by Salesforce. This guide walks through each model and shows worked examples.",
+  "heroText": "It depends on the pricing model you choose. This guide walks through each model and shows worked examples.",
   "ctas": [],
   "sections": [
     {"id":"quick-answer","title":"The short answer","body":"At published US list prices, Flex Credits cost $500 for a 100,000-credit pack, which works out to $0.005 per credit. Source: [Salesforce Agentforce pricing](https://www.salesforce.com/agentforce/pricing/), checked December 8, 2026. Per-user add-on prices and per-resolution prices are not published as flat list numbers here; those quotes come from Salesforce sales."},
