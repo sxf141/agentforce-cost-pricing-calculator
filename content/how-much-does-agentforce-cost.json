@@ -1,0 +1,20 @@
+{
+  "title": "How Much Does Agentforce Cost? Pricing Options Explained (2026)",
+  "description": "A plain-English answer to how much Agentforce costs: per-conversation Flex Credits, per-user add-on pricing and per-resolution models, with worked cost examples.",
+  "h1": "How much does Agentforce cost?",
+  "heroText": "It depends on the pricing model you choose. At published US list prices, Flex Credits cost $0.005 per credit ($500 for a 100,000-credit pack), so a typical conversation costs a few dollars or less; per-user and per-resolution contracts are quoted by Salesforce. This guide walks through each model and shows worked examples.",
+  "ctas": [],
+  "sections": [
+    {"id":"quick-answer","title":"The short answer","body":"At published US list prices, Flex Credits cost $500 for a 100,000-credit pack, which works out to $0.005 per credit. Source: [Salesforce Agentforce pricing](https://www.salesforce.com/agentforce/pricing/), checked December 8, 2026. Per-user add-on prices and per-resolution prices are not published as flat list numbers here; those quotes come from Salesforce sales."},
+    {"id":"per-conversation","title":"Cost per conversation (Flex Credits)","body":"Under Flex Credits, a conversation is metered in credits per action, not per message: standard actions use 20 credits and voice actions use 30 credits on this site's estimator. At $0.005 per credit, a light conversation of a few standard actions lands well under $1, while a heavy multi-step conversation that takes many actions can cost several dollars. Multiply the actions a conversation takes by the credits each action costs, then by $0.005."},
+    {"id":"other-models","title":"Per-user and per-resolution pricing","body":"Per-user pricing applies to always-on employee agents licensed per seat, so every enabled user carries a monthly charge. Per-resolution pricing applies to support outcomes: you pay per successfully resolved case instead of per action or per seat. Both are quoted for your edition and volume rather than published as flat list numbers, so get the exact per-user or per-resolution quote from [Salesforce's pricing page](https://www.salesforce.com/agentforce/pricing/)."},
+    {"id":"worked-examples","title":"Worked cost examples","body":"1,000 conversations × 40 credits per conversation = 40,000 credits = $200 per month at $0.005 per credit. 10,000 conversations × 60 credits per conversation = 600,000 credits = $3,000 per month. Reproduce both numbers with your own conversation and action counts in the [Agentforce pricing calculator](/)."},
+    {"id":"faq","title":"Frequently asked questions","body":"Answers to the questions visitors ask most about Agentforce cost.","items":[
+      {"title":"How much is one Agentforce conversation?","body":"A conversation is billed by its actions: a few actions × 20–30 credits × $0.005 per credit, which often comes to well under $1."},
+      {"title":"How much does Agentforce cost per resolution?","body":"Under per-resolution contracts you pay per successfully resolved case. The per-resolution price is quoted by Salesforce for your volume; it is not published as a flat list number."},
+      {"title":"Is there a minimum commitment?","body":"Credit packs are prepaid, so your spend is the pack price up front. Unused credits do not halve a commitment — check your contract terms for minimums, expiry and carryover."},
+      {"title":"Does Agentforce pricing include the base Salesforce license?","body":"No. Base licenses, Data 360 and telephony are priced separately from Agentforce consumption."}
+    ]},
+    {"id":"compare","title":"Related guides","body":"Use the [Agentforce pricing calculator](/) to estimate your own monthly cost, read [what Flex Credits cost per action](/agentforce-flex-credits-cost/) for a usage-level view, and check units line by line in the [Agentforce rate card](/agentforce-rate-card/)."}
+  ]
+}
