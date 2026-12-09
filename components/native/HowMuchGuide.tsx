@@ -6,6 +6,7 @@ export default function HowMuchGuide({route,content,config}:NativeRouteProps){
   return <><SiteHeader config={config}/><main id="main" className="pricing-resource">
     <h1>{content.h1}</h1>
     <p>{renderCopy(content.heroText)}</p>
+    <img src="/images/notebook-plan.jpg" alt="A person writing notes in a notebook"/>
     {content.sections.map(s=>(
       <section key={s.id} id={s.id}>
         <h2>{s.title}</h2>
