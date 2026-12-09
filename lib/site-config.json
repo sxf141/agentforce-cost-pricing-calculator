@@ -181,6 +181,19 @@
       "publicExposure": true,
       "routeArchetype": "article_guide",
       "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/how-much-does-agentforce-cost/",
+      "contentKey": "how-much-does-agentforce-cost",
+      "title": "How Much Does Agentforce Cost? Pricing Options Explained (2026)",
+      "description": "A plain-English answer to how much Agentforce costs: per-conversation Flex Credits, per-user add-on pricing and per-resolution models, with worked cost examples.",
+      "canonical": "/how-much-does-agentforce-cost/",
+      "index": true,
+      "indexPolicy": "index",
+      "navLabel": "Cost guide",
+      "publicExposure": true,
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-09"
     }
   ],
   "nav": [
@@ -195,6 +208,10 @@
     {
       "label": "Rate card",
       "href": "/agentforce-rate-card/"
+    },
+    {
+      "label": "Cost guide",
+      "href": "/how-much-does-agentforce-cost/"
     }
   ],
   "navGroups": [],

@@ -5,6 +5,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import PricingResource from "./PricingResource";
+import HowMuchGuide from "./HowMuchGuide";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import DisclaimerPage from "./DisclaimerPage";
@@ -25,6 +26,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/agentforce-flex-credits-cost/": PricingResource,
   "/agentforce-rate-card/": PricingResource,
+  "/how-much-does-agentforce-cost/": HowMuchGuide,
   "/contact/": ContactPage,
   "/disclaimer/": DisclaimerPage,
   "/privacy/": PrivacyPage,
