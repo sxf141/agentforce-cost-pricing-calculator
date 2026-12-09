@@ -106,25 +106,7 @@
     {
       "id": "buying-models",
       "title": "Usage versus commitment",
-      "body": "A pricing model tells you what counts as use. The [published buying terms](https://www.salesforce.com/agentforce/pricing/), checked December 1, 2026, tell you when you pay and what you may owe at a minimum.",
-      "items": [
-        {
-          "title": "PayGo",
-          "body": "You make no upfront commitment and pay after each month. Budget for the busiest month you expect. An average can hide the cash you'll need during a launch or peak season."
-        },
-        {
-          "title": "Pre-Commit",
-          "body": "If you use less than you agreed to, you may owe the gap at the end of the term. Ask for the minimum and the terms in writing. Compare the total you might owe with PayGo."
-        },
-        {
-          "title": "Pre-Purchase",
-          "body": "You pay up front for a balance you can use during the term. Weigh what you pay at signing against how much of the balance you expect to use."
-        },
-        {
-          "title": "Outcome-based terms",
-          "body": "If your Help Agent offer charges per resolution, check what counts as a case solved. Don't count a case just because it was opened or passed to a person."
-        }
-      ]
+      "body": "A pricing model tells you what counts as use. The [published buying terms](https://www.salesforce.com/agentforce/pricing/), checked December 1, 2026, tell you when you pay and what you may owe at a minimum. [Compare the buying terms in the rate card guide](/agentforce-rate-card/#buying-terms)."
     },
     {
       "id": "review-result",
