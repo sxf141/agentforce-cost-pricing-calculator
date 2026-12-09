@@ -107,6 +107,78 @@
       }
     ]
   },
+  "/images/notebook-plan.jpg": {
+    "width": 1880,
+    "height": 1245,
+    "variants": [
+      {
+        "src": "/images/derived/notebook-plan.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/notebook-plan.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/notebook-plan.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/notebook-plan.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/notebook-plan.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/notebook-plan.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/team-planning.jpg": {
+    "width": 1880,
+    "height": 1057,
+    "variants": [
+      {
+        "src": "/images/derived/team-planning.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/team-planning.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/team-planning.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/team-planning.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/team-planning.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/team-planning.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/what-moves-number.png": {
     "width": 867,
     "height": 1300,
