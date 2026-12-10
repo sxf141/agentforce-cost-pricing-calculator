@@ -137,7 +137,7 @@
     {
       "id": "buying-models",
       "title": "Usage versus commitment",
-      "body": "A pricing model tells you what counts as use. The [published buying terms](https://www.salesforce.com/agentforce/pricing/), checked December 1, 2026, tell you when you pay and what you may owe at a minimum. [Compare the buying terms in the rate card guide](/agentforce-rate-card/#buying-terms)."
+      "body": "A pricing model tells you what counts as use. The [published buying terms](https://www.salesforce.com/agentforce/pricing/), checked December 1, 2026, tell you when you pay and what you may owe at a minimum. [Compare the buying terms in the rate card guide](/agentforce-rate-card/#buying-terms). For internal teams, [budget employee seats and metered actions](/agentforce-pricing-per-user/)."
     },
     {
       "id": "review-result",

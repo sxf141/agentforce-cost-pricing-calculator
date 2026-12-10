@@ -42,7 +42,7 @@
       "copyContractRef": "copy:2c81120c9ead8419109eadd381f0f1eab3df7be0f378df095ce1a3c350034fba",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-08"
+      "lastModified": "2026-12-10"
     },
     {
       "path": "/disclaimer/",
@@ -167,7 +167,7 @@
       "navLabel": "Flex Credits",
       "publicExposure": true,
       "routeArchetype": "tool",
-      "lastModified": "2026-12-08"
+      "lastModified": "2026-12-10"
     },
     {
       "path": "/agentforce-rate-card/",
@@ -186,14 +186,27 @@
       "path": "/how-much-does-agentforce-cost/",
       "contentKey": "how-much-does-agentforce-cost",
       "title": "How Much Does Agentforce Cost? Pricing Options Explained (2026)",
-      "description": "A plain-English answer to how much Agentforce costs: per-conversation Flex Credits, per-user add-on pricing and per-resolution models, with worked cost examples.",
+      "description": "Compare Agentforce conversation, action and employee seat pricing. See how to estimate a monthly bill and calculate cost per billable conversation.",
       "canonical": "/how-much-does-agentforce-cost/",
       "index": true,
       "indexPolicy": "index",
       "navLabel": "Cost guide",
       "publicExposure": true,
       "routeArchetype": "article_guide",
-      "lastModified": "2026-12-09"
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/agentforce-pricing-per-user/",
+      "contentKey": "agentforce-pricing-per-user",
+      "title": "Agentforce Pricing Per User: Employee Seats and Usage Budget",
+      "description": "Budget employee access separately from metered Agentforce actions. Compare the user license with an employee add-on and work through a 40-seat example.",
+      "canonical": "/agentforce-pricing-per-user/",
+      "index": true,
+      "indexPolicy": "index",
+      "navLabel": "Employee seat budget",
+      "publicExposure": true,
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-10"
     }
   ],
   "nav": [
@@ -811,6 +824,10 @@
         {
           "label": "Calculator",
           "href": "/"
+        },
+        {
+          "label": "Employee seat budget",
+          "href": "/agentforce-pricing-per-user/"
         },
         {
           "label": "Contact",

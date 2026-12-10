@@ -12,6 +12,11 @@ export default function HowMuchGuide({route,content,config}:NativeRouteProps){
         <h2>{s.title}</h2>
         <div>
           {s.body?<p>{renderCopy(s.body)}</p>:null}
+          {s.table && <div className="rates"><table>
+            <caption>{s.table.caption}</caption>
+            <thead><tr>{s.table.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+            <tbody>{s.table.rows.map(row => <tr key={row.cells[0]}>{row.cells.map((cell, index) => index === 0 ? <th scope="row" key={index}>{cell}</th> : <td key={index}>{cell}</td>)}</tr>)}</tbody>
+          </table></div>}
           {s.id==='faq'&&s.items?s.items.map(i=><details key={i.title}><summary>{i.title}</summary><p>{renderCopy(i.body)}</p></details>):null}
         </div>
       </section>
