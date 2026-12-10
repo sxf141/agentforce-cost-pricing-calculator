@@ -26,6 +26,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/agentforce-flex-credits-cost/": PricingResource,
   "/agentforce-rate-card/": PricingResource,
+  "/agentforce-pricing-per-user/": HowMuchGuide,
   "/how-much-does-agentforce-cost/": HowMuchGuide,
   "/contact/": ContactPage,
   "/disclaimer/": DisclaimerPage,
