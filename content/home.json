@@ -14,36 +14,12 @@
     {
       "id": "how-it-works",
       "title": "How costs are calculated",
-      "body": "Pick one job for your agent, such as checking an order. Use the same billing period for all your numbers.",
-      "steps": [
-        {
-          "title": "Forecast the workload",
-          "body": "Multiply requests per workday by workdays per month. Work out each team's monthly total, then add them up. A weekday pilot and a support desk that's open every day need different day counts."
-        },
-        {
-          "title": "Count what runs",
-          "body": "For Flex Credits, count each action the agent takes. If it looks up a record and then updates it, that's two actions. Count steps the agent repeats and steps it takes when a request doesn't go as planned."
-        },
-        {
-          "title": "Convert usage to dollars",
-          "body": "For each action type, multiply its monthly count by the credits it takes. Add the credits, then multiply by the price per credit. If you pay per conversation, skip the action count. Multiply the number of conversations by the price for one."
-        }
-      ]
+      "body": "Pick one job for your agent, such as checking an order, and use the same billing period for all your numbers. The full method — forecasting the workload, counting each action, converting credits to dollars — is in [how much Agentforce costs](/how-much-does-agentforce-cost/)."
     },
     {
       "id": "rate-log",
       "title": "Published rate snapshot",
-      "body": "We checked these USD rates on December 1, 2026, against [Salesforce’s Agentforce price list](https://www.salesforce.com/agentforce/pricing/). Use the [Agentforce rate card index](https://www.salesforce.com/agentforce/rates/) to see how Salesforce bills for the actions you plan to use. To match a quote line to its billing unit, use the [Agentforce rate card guide](/agentforce-rate-card/).",
-      "items": [
-        {
-          "title": "Match the version",
-          "body": "The index linked to a Flex Credits rate card dated November 30, 2026. That date tells you which version you have. Check your contract to see if those rates apply to you."
-        },
-        {
-          "title": "Revisit older budgets",
-          "body": "Check for newer rates before you share the budget for review. If a rate has changed, use the [contact form](/contact/) and include the line in the source that shows the new rate."
-        }
-      ],
+      "body": "We checked these USD rates on December 1, 2026, against [Salesforce’s Agentforce price list](https://www.salesforce.com/agentforce/pricing/). The [Agentforce rate card guide](/agentforce-rate-card/) shows how to match a quote line to its billing unit and which version of the rates your contract uses. If a rate has changed since you made an estimate, send the line showing the new rate through the [contact form](/contact/).",
       "table": {
         "caption": "Published USD consumption rates",
         "columns": [
@@ -87,21 +63,7 @@
     {
       "id": "worked-comparison",
       "title": "One fewer lookup",
-      "body": "Say your agent can check an order without a second lookup. Keep the request count the same so you can see what that one change does to the cost. Already know the number of actions? [Estimate Flex Credits cost directly](/agentforce-flex-credits-cost/). Here, each order-status request is one billable conversation. These list-price estimates assume no included credits, add-ons or discounts.",
-      "steps": [
-        {
-          "title": "Before: two actions",
-          "body": "The [Salesforce order-status example](https://www.salesforce.com/agentforce/pricing/) uses 20 requests a day for 30 days. Each request takes 40 credits. That's 600 requests × 40 credits = 24,000 credits, or $120 for the month at the listed USD rate."
-        },
-        {
-          "title": "After: one action",
-          "body": "Say one action does the same job and takes 20 credits per request. At the same volume, that's 12,000 credits, or $60 for the month. You save $60 only if the new steps still get the job done."
-        },
-        {
-          "title": "Check service quality",
-          "body": "Keep the second lookup if it checks a different record or stops a bad update. Test both versions on the same requests. Before you budget for savings, see how often each version finishes the job or hands it to a person."
-        }
-      ],
+      "body": "Each order-status request here is one billable conversation; keep the request count the same across the rows so you see what dropping the second lookup does. Keep the second lookup only if it checks a different record or stops a bad update, and test both versions on the same requests. Already know the number of actions? [Estimate Flex Credits cost directly](/agentforce-flex-credits-cost/). These list-price estimates assume no included credits, add-ons or discounts.",
       "table": {
         "caption": "Cost per conversation at US list prices",
         "columns": [
@@ -135,37 +97,9 @@
       }
     },
     {
-      "id": "buying-models",
-      "title": "Usage versus commitment",
-      "body": "A pricing model tells you what counts as use. The [published buying terms](https://www.salesforce.com/agentforce/pricing/), checked December 1, 2026, tell you when you pay and what you may owe at a minimum. [Compare the buying terms in the rate card guide](/agentforce-rate-card/#buying-terms). For internal teams, [budget employee seats and metered actions](/agentforce-pricing-per-user/)."
-    },
-    {
-      "id": "review-result",
-      "title": "Before approving a budget",
-      "body": "Use the Agentforce pricing calculator to see which guess could change your budget the most. Ask someone to measure it or confirm it in writing.",
-      "items": [
-        {
-          "title": "Keep a baseline",
-          "body": "Note the job, the months it covers, and the date you made the estimate. The next reviewer can then see if the workload or the price has changed."
-        },
-        {
-          "title": "Test the expensive path",
-          "body": "Sample cases that need more work, not just easy ones. If those cases take extra steps, find out what share of requests they make up before you set an action count for the whole queue."
-        },
-        {
-          "title": "Add separate budget lines",
-          "body": "Check the [estimate disclaimer](/disclaimer/) for costs the tool leaves out. List those costs on their own lines so no one takes the usage estimate for the full budget."
-        },
-        {
-          "title": "Protect customer details",
-          "body": "Use totals from your pilot. Leave case notes and account details out of budget documents. See the [privacy policy](/privacy/) for how the site handles your activity."
-        }
-      ]
-    },
-    {
       "id": "return-to-estimate",
       "title": "Estimate your own rollout",
-      "body": "[Calculate your cost](/). New to the pricing models? Read [how much Agentforce costs](/how-much-does-agentforce-cost/) first."
+      "body": "[Calculate your cost](/). New to the pricing models? Read [how much Agentforce costs](/how-much-does-agentforce-cost/) first. For internal teams, [budget employee seats and metered actions](/agentforce-pricing-per-user/). Before approving a budget: note the job, the months and the estimate date, sample the expensive cases, and check the [estimate disclaimer](/disclaimer/) for costs the tool leaves out."
     }
   ],
   "faq": [
