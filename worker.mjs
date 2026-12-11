@@ -111,14 +111,16 @@ export function cacheControlFor(pathname, status) {
 }
 
 import { handleContact } from "./backend/contact.mjs";
+import { handleEvent } from "./backend/events.mjs";
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    if (url.pathname === "/api/_site/contact") {
-      const res = await handleContact(request, env, ctx);
+    const apiHandler = url.pathname === "/api/_site/contact" ? handleContact : url.pathname === "/api/_site/events" ? handleEvent : null;
+    if (apiHandler) {
+      const res = await apiHandler(request, env, ctx);
       const h = new Headers(res.headers);
       h.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
       h.set("X-Content-Type-Options", "nosniff");
