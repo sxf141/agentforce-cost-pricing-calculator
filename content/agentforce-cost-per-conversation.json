@@ -1,0 +1,78 @@
+{
+  "title": "Agentforce Cost per Conversation: Rates and Estimator",
+  "description": "What a billable Agentforce conversation costs, how it differs from Flex Credits usage pricing, a worked example, and an estimator for your monthly conversation volume.",
+  "h1": "Agentforce Cost per Conversation",
+  "heroText": "One customer conversation is billed as one unit, not one message. See what that unit costs, when the per-conversation rate beats paying per action, and estimate your monthly bill from a single number.",
+  "ctas": [
+    {
+      "label": "Open the full calculator",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "two-models",
+      "title": "Per conversation, or per credit",
+      "body": "Salesforce publishes two ways to pay for Agentforce usage, and the contract you sign decides which one applies. On the per-conversation model, each billable conversation costs $2 at US list price — a conversation being the whole exchange between one customer and the agent on one request, however many messages it takes. On the Flex Credits usage model, there is no conversation rate at all: you pay per agent action, at $0.005 per credit with a standard action metered at 20 credits. Both rates come from the [Salesforce Agentforce pricing page](https://www.salesforce.com/agentforce/pricing/), checked December 8, 2026. Which model you are on matters because the same conversation can price very differently under each — the worked example below shows by how much."
+    },
+    {
+      "id": "example",
+      "title": "One returns request, priced end to end",
+      "body": "Take a routine customer-service conversation and walk it through both models.",
+      "items": [
+        {
+          "title": "The conversation",
+          "body": "A customer asks the agent to return an order. One conversation, five messages from the customer, six from the agent. On the per-conversation model, the message count is irrelevant: it is one conversation, one charge."
+        },
+        {
+          "title": "The agent actions",
+          "body": "Underneath, the agent takes five billable standard actions: identify the customer, look up the order, check the return window, open the return case, and send the confirmation. Five standard actions at 20 credits each is 100 credits."
+        },
+        {
+          "title": "The cost under each model",
+          "body": "Flex Credits: 100 credits × $0.005 = $0.50. Per conversation: $2.00 flat. The identical conversation costs a quarter as much on the usage model — because five actions is a light workload for a conversation, and the per-conversation rate is a flat charge regardless of how few actions the agent takes."
+        }
+      ]
+    },
+    {
+      "id": "breakeven",
+      "title": "When each model is cheaper",
+      "body": "The breakeven falls out of the two rates you have already seen: $2 per conversation divided by $0.005 per credit is 400 credits, or 20 standard actions. A conversation whose agent does fewer than 20 standard actions costs less on Flex Credits; a heavier one costs less on the per-conversation rate. Most service conversations resolve in a handful of actions, which is why light, high-volume workloads usually favour usage pricing — but agents that chain many tool calls, or voice conversations metered at 30 credits per action, can cross the line quickly."
+    },
+    {
+      "id": "other-models",
+      "title": "Per resolution and per user",
+      "body": "Two other models appear in Salesforce agreements, and the same logic decides between them. Per-resolution charges only conversations the agent resolves without handing off, so it beats flat per-conversation pricing exactly in proportion to your deflection rate — the better your agent, the more of its conversations count as resolutions. Per-user pricing replaces usage charges with a seat cost and suits internal employee assistants, where a small fixed group of users generates heavy volume. For customer-facing service with unpredictable volume, the conversation-versus-credit breakeven above is usually the decision that matters. For seat-based work, [check what the per-user model covers](/agentforce-pricing-per-user/)."
+    },
+    {
+      "id": "estimator",
+      "title": "Estimate your monthly conversation bill",
+      "body": "Enter your expected conversations per month and the estimator prices them under both models, using the same browser-side calculator engine as the home page: the per-conversation rate multiplied by your volume, against the credit cost of your conversations' actions. For full parameter control — voice actions, pack pricing, minimum commitments, annual versus monthly buying — take the same numbers into the [full calculator](/).",
+      "items": [
+        {
+          "title": "Conversations per month",
+          "body": "Your best estimate of billable conversations, not raw messages. If you only know message counts, start with the full calculator, which works from actions."
+        }
+      ]
+    },
+    {
+      "id": "real-numbers",
+      "title": "Before you budget, check the source",
+      "body": "The rates on this page are list prices from [Salesforce's published pricing](https://www.salesforce.com/agentforce/pricing/) and its rate card. Your actual per-conversation rate can differ: enterprise contracts negotiate it, discounts apply to committed volumes, and some agreements include an action allowance that shifts work into Flex Credits. Our [rate card guide](/agentforce-rate-card/) lists each rate with the date it was last verified against the official source, and flags anything that has changed — so if a budget you built on these numbers is suddenly wrong, that page will say why. For the broader question of everything on the bill, see [how much Agentforce costs](/how-much-does-agentforce-cost/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What makes a conversation billable?",
+      "answer": "A billable conversation is one where the agent actively handles a customer request within its scope — a customer opening a chat with the agent and getting help is one billable conversation, whatever the message count. Simple cases vary by contract: some agreements do not bill abandoned sessions or conversations that never reach the agent, so the definition on your order form is the one that governs your bill."
+    },
+    {
+      "question": "Do conversations convert to Flex Credits?",
+      "answer": "No. Under Flex Credits there is no conversation charge to convert — the same conversation is instead billed through the agent actions it triggers, at 20 credits per standard action. Credits measure actions, not conversations, so a conversation's credit cost depends entirely on how much work the agent does to resolve it."
+    },
+    {
+      "question": "What happens to my budget if Salesforce changes the rates?",
+      "answer": "Published list prices are not fixed: Salesforce has repriced Agentforce before, and a change moves either the per-conversation rate or the credit price, which shifts the breakeven between the models. The rate card on this site records each verification date so you can see whether the numbers you budgeted with are still current, and what changed if they are not."
+    }
+  ]
+}

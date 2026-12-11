@@ -15,6 +15,6 @@
       {"title":"Is the value of credits used the same as the invoice?","body":"Not necessarily. Pre-purchased credits are paid for up front, even if used over several months. Check your buying model, available balance and any minimum commitment before treating an estimate as cash due."},
       {"title":"What else belongs in a rollout budget?","body":"Check the required Salesforce edition, data services, telephony and taxes against your quote. Keep these lines separate so you can compare Agentforce usage costs on the same basis."}
     ]},
-    {"id":"compare","title":"Estimate your own workload","body":"Enter your monthly volumes in the [Agentforce pricing calculator](/), estimate [Flex Credits by action type](/agentforce-flex-credits-cost/), or check your quoted units against the [Agentforce rate card](/agentforce-rate-card/)."}
+    {"id":"compare","title":"Estimate your own workload","body":"Enter your monthly volumes in the [Agentforce pricing calculator](/), estimate [Flex Credits by action type](/agentforce-flex-credits-cost/), or check your quoted units against the [Agentforce rate card](/agentforce-rate-card/). For the narrower question of one billable conversation, see [what a single conversation costs](/agentforce-cost-per-conversation/)."}
   ]
 }
