@@ -207,6 +207,17 @@
       "publicExposure": true,
       "routeArchetype": "article_guide",
       "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/agentforce-cost-per-conversation/",
+      "contentKey": "agentforce-cost-per-conversation",
+      "role": "guide",
+      "title": "Agentforce Cost per Conversation: Rates and Estimator",
+      "description": "What a billable Agentforce conversation costs, how it differs from Flex Credits usage pricing, a worked example, and an estimator for your monthly conversation volume.",
+      "index": true,
+      "navLabel": "Cost per conversation",
+      "lastModified": "2026-12-11",
+      "canonical": "/agentforce-cost-per-conversation/"
     }
   ],
   "nav": [
@@ -225,6 +236,10 @@
     {
       "label": "Cost guide",
       "href": "/how-much-does-agentforce-cost/"
+    },
+    {
+      "label": "Cost per conversation",
+      "href": "/agentforce-cost-per-conversation/"
     }
   ],
   "navGroups": [],

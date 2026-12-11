@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import PricingResource from "./PricingResource";
 import HowMuchGuide from "./HowMuchGuide";
+import ConversationGuide from "./ConversationGuide";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import DisclaimerPage from "./DisclaimerPage";
@@ -28,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/agentforce-rate-card/": PricingResource,
   "/agentforce-pricing-per-user/": HowMuchGuide,
   "/how-much-does-agentforce-cost/": HowMuchGuide,
+  "/agentforce-cost-per-conversation/": ConversationGuide,
   "/contact/": ContactPage,
   "/disclaimer/": DisclaimerPage,
   "/privacy/": PrivacyPage,
