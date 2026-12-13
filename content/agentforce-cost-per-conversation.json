@@ -13,7 +13,7 @@
     {
       "id": "two-models",
       "title": "Per conversation, or per credit",
-      "body": "Salesforce publishes two ways to pay for Agentforce usage, and the contract you sign decides which one applies. On the per-conversation model, each billable conversation costs $2 at US list price — a conversation being the whole exchange between one customer and the agent on one request, however many messages it takes. On the Flex Credits usage model, there is no conversation rate at all: you pay per agent action, at $0.005 per credit with a standard action metered at 20 credits. Both rates come from the [Salesforce Agentforce pricing page](https://www.salesforce.com/agentforce/pricing/), checked December 8, 2026. Which model you are on matters because the same conversation can price very differently under each — the worked example below shows by how much."
+      "body": "Salesforce publishes two ways to pay for Agentforce usage, and the contract you sign decides which one applies. On the per-conversation model, you pay a flat rate for each billable conversation — a conversation being the whole exchange between one customer and the agent on one request, however many messages it takes. On the Flex Credits usage model, there is no conversation rate at all: you pay per agent action, at $0.005 per credit with a standard action metered at 20 credits. Both rates come from the [Salesforce Agentforce pricing page](https://www.salesforce.com/agentforce/pricing/), checked December 8, 2026. Which model you are on matters because the same conversation can price very differently under each — the worked example below shows by how much."
     },
     {
       "id": "example",
@@ -30,14 +30,14 @@
         },
         {
           "title": "The cost under each model",
-          "body": "Flex Credits: 100 credits × $0.005 = $0.50. Per conversation: $2.00 flat. The identical conversation costs a quarter as much on the usage model — because five actions is a light workload for a conversation, and the per-conversation rate is a flat charge regardless of how few actions the agent takes."
+          "body": "Flex Credits: 100 credits × $0.005 = $0.50. The identical conversation costs a quarter as much on the usage model — because five actions is a light workload for a conversation, and the per-conversation rate is a flat charge regardless of how few actions the agent takes."
         }
       ]
     },
     {
       "id": "breakeven",
       "title": "When each model is cheaper",
-      "body": "The breakeven falls out of the two rates you have already seen: $2 per conversation divided by $0.005 per credit is 400 credits, or 20 standard actions. A conversation whose agent does fewer than 20 standard actions costs less on Flex Credits; a heavier one costs less on the per-conversation rate. Most service conversations resolve in a handful of actions, which is why light, high-volume workloads usually favour usage pricing — but agents that chain many tool calls, or voice conversations metered at 30 credits per action, can cross the line quickly."
+      "body": "At US list price, the two models cost the same at $2 per conversation. Dividing that flat rate by $0.005 per credit gives 400 credits, or 20 standard actions. A conversation whose agent does fewer than 20 standard actions costs less on Flex Credits; a heavier one costs less on the per-conversation rate. Most service conversations resolve in a handful of actions, which is why light, high-volume workloads usually favour usage pricing — but agents that chain many tool calls, or voice conversations metered at 30 credits per action, can cross the line quickly."
     },
     {
       "id": "other-models",

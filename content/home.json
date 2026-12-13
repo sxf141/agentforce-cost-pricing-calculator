@@ -97,6 +97,52 @@
       }
     },
     {
+      "id": "buying-models",
+      "title": "Usage versus commitment",
+      "body": "A pricing model tells you what counts as use. The [published buying terms](https://www.salesforce.com/agentforce/pricing/), checked December 1, 2026, tell you when you pay and what you may owe at a minimum. The Agentforce pricing calculator estimates usage, so compare the annual result with any minimum in your quote for the same 12 months.",
+      "items": [
+        {
+          "title": "PayGo",
+          "body": "You make no upfront commitment and pay after each month. Budget for the busiest month you expect. An average can hide the cash you'll need during a launch or peak season."
+        },
+        {
+          "title": "Pre-Commit",
+          "body": "If you use less than you agreed to, you may owe the gap at the end of the term. Ask for the minimum and the terms in writing. Compare the total you might owe with PayGo."
+        },
+        {
+          "title": "Pre-Purchase",
+          "body": "You pay up front for a balance you can use during the term. Weigh what you pay at signing against how much of the balance you expect to use."
+        },
+        {
+          "title": "Outcome-based terms",
+          "body": "If your Help Agent offer charges per resolution, check what counts as a case solved. Don't count a case just because it was opened or passed to a person."
+        }
+      ]
+    },
+    {
+      "id": "review-result",
+      "title": "Before approving a budget",
+      "body": "Use the Agentforce pricing calculator to see which guess could change your budget the most. Ask someone to measure it or confirm it in writing.",
+      "items": [
+        {
+          "title": "Keep a baseline",
+          "body": "Note the job, the months it covers, and the date you made the estimate. The next reviewer can then see if the workload or the price has changed."
+        },
+        {
+          "title": "Test the expensive path",
+          "body": "Sample cases that need more work, not just easy ones. If those cases take extra steps, find out what share of requests they make up before you set an action count for the whole queue."
+        },
+        {
+          "title": "Add separate budget lines",
+          "body": "Check the [estimate disclaimer](/disclaimer/) for costs the tool leaves out. List those costs on their own lines so no one takes the usage estimate for the full budget."
+        },
+        {
+          "title": "Protect customer details",
+          "body": "Use totals from your pilot. Leave case notes and account details out of budget documents. See the [privacy policy](/privacy/) for how the site handles your activity."
+        }
+      ]
+    },
+    {
       "id": "return-to-estimate",
       "title": "Estimate your own rollout",
       "body": "[Calculate your cost](/). New to the pricing models? Read [how much Agentforce costs](/how-much-does-agentforce-cost/) first. For internal teams, [budget employee seats and metered actions](/agentforce-pricing-per-user/). Before approving a budget: note the job, the months and the estimate date, sample the expensive cases, and check the [estimate disclaimer](/disclaimer/) for costs the tool leaves out."
