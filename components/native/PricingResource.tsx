@@ -8,7 +8,7 @@ export default function PricingResource({route,content,config}:NativeRouteProps)
   const flex=route.contentKey==='agentforce-flex-credits';
   return <><SiteHeader config={config}/><main id="main" className="pricing-resource"><h1>{content.h1}</h1><p>{renderCopy(content.heroText)}</p>
     {flex && <FlexUsage/>}
-    {content.sections.map(s=><section key={s.id} id={s.id}><h2>{s.title}</h2><div>{s.id==='list-prices'&&<UnitTable/>}<p>{renderCopy(s.body)}</p></div></section>)}
+    {content.sections.map(s=><section key={s.id} id={s.id}><h2>{s.title}</h2><div>{s.id==='list-prices'&&<UnitTable/>}{(flex ? s.body.split('\n') : [s.body]).map((line,i)=><p key={i}>{renderCopy(line)}</p>)}</div></section>)}
     <img src="/images/team-planning.jpg" alt="A team working together around a table with a laptop"/>
     <small>Updated <time dateTime={route.lastModified}>{route.lastModified}</time></small>
   </main><SiteFooter config={config}/></>;
