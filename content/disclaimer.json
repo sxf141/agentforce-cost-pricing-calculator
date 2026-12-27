@@ -7,13 +7,13 @@
   "sections": [
     {
       "id": "excluded-costs",
-      "title": "What estimates exclude",
-      "body": "The [calculator](/) uses published list rates, not negotiated contract pricing. Figures exclude discounts, taxes, Data 360 credits and other consumption services."
+      "title": "What the Agentforce estimate excludes",
+      "body": "The [calculator](/) uses published list rates, not negotiated contract pricing. Figures exclude discounts, taxes, Data 360 credits and other consumption services. To build a monthly budget, replace the list-rate estimate with your contracted cost for the same workload, then add separately billed services and applicable taxes. Count each charge once."
     },
     {
       "id": "comparison-conditions",
       "title": "When comparisons apply",
-      "body": "Compare options for the same workload only if both apply to your deployment. Verify eligibility, commitment and true-up terms, and whether the options are mutually exclusive; do not stack alternatives or treat a lower listed figure as guaranteed savings."
+      "body": "Compare options for the same workload only if both apply to your deployment. Verify eligibility, commitment and true-up terms, and whether the options are mutually exclusive. For example, if you prepaid for a pack and used half, the unused half does not automatically reduce your bill. Check the [rate card guide](/agentforce-rate-card/) before comparing that commitment with pay-as-you-go usage."
     },
     {
       "id": "verify-a-rate",
