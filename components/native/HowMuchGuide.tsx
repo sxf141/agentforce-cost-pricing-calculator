@@ -10,7 +10,7 @@ export default function HowMuchGuide({route,content,config}:NativeRouteProps){
     {content.sections.map(s=>(
       <section key={s.id} id={s.id}>
         <h2>{s.title}</h2>
-        <div>
+        <div className={s.id === "adjust" ? "ss-flow" : undefined}>
           {s.body?<p>{renderCopy(s.body)}</p>:null}
           {s.table && <div className="rates"><table>
             <caption>{s.table.caption}</caption>

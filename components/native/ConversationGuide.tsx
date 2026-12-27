@@ -11,10 +11,12 @@ export default function ConversationGuide({route,content,config}:NativeRouteProp
     <img src="/images/team-planning.jpg" alt="A team working together around a table with a laptop"/>
     {content.sections.map(s=>s.id==='estimator'
       ?<ConversationEstimator key={s.id} title={s.title} body={s.body} hint={s.items?.[0]?.body}/>
-      :<section key={s.id} id={s.id}>
+      :<section key={s.id} id={s.id} className={s.id === 'example' ? 'stacked' : undefined}>
         <h2>{s.title}</h2>
         <div>
-          {s.body?<p>{renderCopy(s.body)}</p>:null}
+          {s.body && s.body.split(s.id === 'two-models' ? / (?=On the |Both rates)/ :
+            s.id === 'real-numbers' ? / (?=Your actual|Our \[|For the broader)/ : /\n/)
+            .map(line => <p key={line}>{renderCopy(line)}</p>)}
           {s.items?.map(i=><p key={i.title}><strong>{i.title}.</strong> {renderCopy(i.body)}</p>)}
         </div>
       </section>)}
