@@ -9,7 +9,7 @@ export default function PricingResource({route,content,config}:NativeRouteProps)
   return <><SiteHeader config={config}/><main id="main" className="pricing-resource"><h1>{content.h1}</h1><p>{renderCopy(content.heroText)}</p>
     {flex && <FlexUsage/>}
     {content.sections.map(s=><section key={s.id} id={s.id}><h2 id={s.id==='buying-terms'?'terms-heading':undefined}>{s.title}</h2><div>{s.id==='list-prices'&&<UnitTable/>}{s.id==='buying-terms' ? <BuyingTerms body={s.body}/> :
-      s.body.split(s.id==='normalize' ? / (?=For a pack|If a renewal|Match the SKU)/ : /\n/).map((line,i)=><p key={i}>{renderCopy(line)}</p>)}</div></section>)}
+      s.body.split(s.id==='normalize' ? / (?=For a pack|If a renewal|Match the SKU)/ : s.id==='contract-example' ? /\s+(?=\*\*[^*]+[:?]\*\*)/ : /\n/).map((line,i)=><p key={i}>{renderCopy(line)}</p>)}</div></section>)}
     <img src="/images/team-planning.jpg" alt="A team working together around a table with a laptop"/>
     <small>Updated <time dateTime={route.lastModified}>{route.lastModified}</time></small>
   </main><SiteFooter config={config}/></>;
@@ -17,10 +17,10 @@ export default function PricingResource({route,content,config}:NativeRouteProps)
 
 function BuyingTerms({body}:{body:string}) {
   const options = body.split(/ (?=\*\*[^*]+:\*\*)/);
-  return <div className="ss-scroll"><table aria-labelledby="terms-heading"><tbody>
+  return <dl className="ss-stack" aria-labelledby="terms-heading">
     {options.map(option=>{
       const end = option.indexOf(':**')+3;
-      return <tr key={option}><th scope="row">{renderCopy(option.slice(0,end))}</th><td>{renderCopy(option.slice(end))}</td></tr>;
+      return <div key={option}><dt>{renderCopy(option.slice(0,end))}</dt><dd>{renderCopy(option.slice(end).trim())}</dd></div>;
     })}
-  </tbody></table></div>;
+  </dl>;
 }
