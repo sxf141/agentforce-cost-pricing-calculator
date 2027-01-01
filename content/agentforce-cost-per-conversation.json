@@ -41,8 +41,8 @@
     },
     {
       "id": "other-models",
-      "title": "Per resolution and per user",
-      "body": "Two other models appear in Salesforce agreements, and the same logic decides between them. Per-resolution charges only conversations the agent resolves without handing off, so it beats flat per-conversation pricing exactly in proportion to your deflection rate — the better your agent, the more of its conversations count as resolutions. Per-user pricing replaces usage charges with a seat cost and suits internal employee assistants, where a small fixed group of users generates heavy volume. For customer-facing service with unpredictable volume, the conversation-versus-credit breakeven above is usually the decision that matters. For seat-based work, [check what the per-user model covers](/agentforce-pricing-per-user/)."
+      "title": "Cost per resolution vs. cost per conversation",
+      "body": "A lower price per conversation does not necessarily mean a lower cost per resolved case. Divide the month's conversation charges by the number of cases the agent resolved in that same group. For example, if 1,000 billable conversations cost $2,000 in total and the agent resolved 800 cases, the effective cost is $2.50 per resolved case. That is a budget measure, not a Salesforce rate. If no cases were resolved, the ratio is undefined.\n\nIf your quote bills by resolution, check how it treats handoffs and reopened cases. Multiply eligible resolutions by the quoted unit price and compare totals for the same workload, including any minimums. For employee access, [check what the per-user model covers](/agentforce-pricing-per-user/)."
     },
     {
       "id": "estimator",

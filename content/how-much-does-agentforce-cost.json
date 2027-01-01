@@ -5,16 +5,109 @@
   "heroText": "For customer service, Salesforce lists Conversations at $2 per billable conversation. With Flex Credits, the cost depends on the actions the agent takes instead. For an employee rollout, start with the seat license and check which work it covers.",
   "ctas": [],
   "sections": [
-    {"id":"quick-answer","title":"Which number belongs in your budget?","body":"Use the unit on your order form. These are alternative ways to price a workload, not three charges to add together. Source: [Salesforce Agentforce pricing](https://www.salesforce.com/agentforce/pricing/), US list prices checked December 10, 2026.","table":{"caption":"Match the quote to the quantity","columns":["Quote line","Quantity to forecast"],"rows":[{"cells":["Conversations","Billable customer conversations in the period, counted under your contract."]},{"cells":["Flex Credits","Billable actions by type. The list rate is $500 per 100,000 credits."]},{"cells":["Employee license","Licensed users, plus any usage not covered by the seat."]}]}},
-    {"id":"per-conversation","title":"What counts as one conversation?","body":"Use the number of billable conversations on the usage report. A customer can send several messages during one conversation, and a conversation can end without a resolution. Neither message volume nor the count of resolved cases tells you how many conversations Salesforce billed."},
-    {"id":"worked-examples","title":"Worked example: cost per billable conversation","body":"Suppose a support team records 1,000 billable conversations in a month. Compare the same workload under two alternative quotes. For the Flex Credits estimate only, assume each conversation triggers three billable standard actions at 20 credits each. Ignore allowances, discounts and fees.","table":{"caption":"Hypothetical month in USD, before commitments","columns":["Model","Monthly usage cost","Cost per billable conversation"],"rows":[{"cells":["Conversations","1,000 × $2 = $2,000","$2,000 ÷ 1,000 = $2.00"]},{"cells":["Flex Credits","3,000 actions × 20 credits × $0.005 = $300","$300 ÷ 1,000 = $0.30"]}]}},
-    {"id":"other-models","title":"What if the quote is per user or per resolution?","body":"For an internal service desk, [budget employee seats and uncovered actions](/agentforce-pricing-per-user/) rather than multiplying headcount by a conversation rate. If a vendor quotes per resolution, use its definition of a qualifying outcome and its quoted rate. That is a different comparison from the Salesforce Conversations list price."},
-    {"id":"faq","title":"Frequently asked questions","body":"","items":[
-      {"title":"Can I use the number of support tickets as my conversation count?","body":"Not without reconciling them. A ticket can span more than one billable conversation. Match the reporting period and use metered conversations for the denominator, even when a case is still open."},
-      {"title":"Why does my Flex Credits cost per conversation change?","body":"A lookup and a multi-step return can each be one conversation but consume different numbers of credits. Divide the value of credits used on that workload by its billable conversation count for the same month. With no conversations, there is no per-conversation average."},
-      {"title":"Is the value of credits used the same as the invoice?","body":"Not necessarily. Pre-purchased credits are paid for up front, even if used over several months. Check your buying model, available balance and any minimum commitment before treating an estimate as cash due."},
-      {"title":"What else belongs in a rollout budget?","body":"Check the required Salesforce edition, data services, telephony and taxes against your quote. Keep these lines separate so you can compare Agentforce usage costs on the same basis."}
-    ]},
-    {"id":"compare","title":"Estimate your own workload","body":"Enter your monthly volumes in the [Agentforce pricing calculator](/), estimate [Flex Credits by action type](/agentforce-flex-credits-cost/), or check your quoted units against the [Agentforce rate card](/agentforce-rate-card/). For the narrower question of one billable conversation, see [what a single conversation costs](/agentforce-cost-per-conversation/)."}
+    {
+      "id": "quick-answer",
+      "title": "Which number belongs in your budget?",
+      "body": "Use the unit on your order form. These are alternative ways to price a workload, not three charges to add together. Source: [Salesforce Agentforce pricing](https://www.salesforce.com/agentforce/pricing/), US list prices checked December 10, 2026.",
+      "table": {
+        "caption": "Match the quote to the quantity",
+        "columns": [
+          "Quote line",
+          "Quantity to forecast"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Conversations",
+              "Billable customer conversations in the period, counted under your contract."
+            ]
+          },
+          {
+            "cells": [
+              "Flex Credits",
+              "Billable actions by type. The list rate is $500 per 100,000 credits."
+            ]
+          },
+          {
+            "cells": [
+              "Employee license",
+              "Licensed users, plus any usage not covered by the seat."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "per-conversation",
+      "title": "What counts as one conversation?",
+      "body": "Use the number of billable conversations on the usage report. A customer can send several messages during one conversation, and a conversation can end without a resolution. Neither message volume nor the count of resolved cases tells you how many conversations Salesforce billed."
+    },
+    {
+      "id": "worked-examples",
+      "title": "Worked example: cost per billable conversation",
+      "body": "Suppose a support team records 1,000 billable conversations in a month. Compare the same workload under two alternative quotes. For the Flex Credits estimate only, assume each conversation triggers three billable standard actions at 20 credits each. Ignore allowances, discounts and fees.",
+      "table": {
+        "caption": "Hypothetical month in USD, before commitments",
+        "columns": [
+          "Model",
+          "Monthly usage cost",
+          "Cost per billable conversation"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Conversations",
+              "1,000 × $2 = $2,000",
+              "$2,000 ÷ 1,000 = $2.00"
+            ]
+          },
+          {
+            "cells": [
+              "Flex Credits",
+              "3,000 actions × 20 credits × $0.005 = $300",
+              "$300 ÷ 1,000 = $0.30"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rollout-budget",
+      "title": "How much should you budget for a phased rollout?",
+      "body": "Use the same three standard actions per conversation as above. Suppose you start with 250 billable conversations in month one, reach 500 in month two and handle 1,000 in month three. At $0.30 per conversation in this Flex Credits example, monthly usage costs are $75, $150 and $300. The quarter totals $525, not the $900 you’d get by multiplying the final month by three. For your own forecast, run each month separately in the [pricing calculator](/) and add the same model’s results. Keep one-time setup costs separate."
+    },
+    {
+      "id": "other-models",
+      "title": "What if the quote is per user or per resolution?",
+      "body": "For an internal service desk, [budget employee seats and uncovered actions](/agentforce-pricing-per-user/) rather than multiplying headcount by a conversation rate. If a vendor quotes per resolution, use its definition of a qualifying outcome and its quoted rate. That is a different comparison from the Salesforce Conversations list price."
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "",
+      "items": [
+        {
+          "title": "Can I use the number of support tickets as my conversation count?",
+          "body": "Not without reconciling them. A ticket can span more than one billable conversation. Match the reporting period and use metered conversations for the denominator, even when a case is still open."
+        },
+        {
+          "title": "Why does my Flex Credits cost per conversation change?",
+          "body": "A lookup and a multi-step return can each be one conversation but consume different numbers of credits. Divide the value of credits used on that workload by its billable conversation count for the same month. With no conversations, there is no per-conversation average."
+        },
+        {
+          "title": "Is the value of credits used the same as the invoice?",
+          "body": "Not necessarily. Pre-purchased credits are paid for up front, even if used over several months. Check your buying model, available balance and any minimum commitment before treating an estimate as cash due."
+        },
+        {
+          "title": "What else belongs in a rollout budget?",
+          "body": "Check the required Salesforce edition, data services, telephony and taxes against your quote. Keep these lines separate so you can compare Agentforce usage costs on the same basis."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Estimate your own workload",
+      "body": "Enter your monthly volumes in the [Agentforce pricing calculator](/), estimate [Flex Credits by action type](/agentforce-flex-credits-cost/), or check your quoted units against the [Agentforce rate card](/agentforce-rate-card/). For the narrower question of one billable conversation, see [what a single conversation costs](/agentforce-cost-per-conversation/)."
+    }
   ]
 }
